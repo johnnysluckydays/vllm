@@ -1,0 +1,299 @@
+F
+=================================== FAILURES ===================================
+_ test_reduced_vocab_matches_dense_sampling_and_cache[False-False-fp64-dtype1] _
+
+self = <triton.compiler.code_generator.CodeGenerator object at 0xfffee195cfb0>
+node = <ast.Call object at 0xfffee1992b10>
+fn = <function log at 0xffff3325bec0>
+args = [<triton.language.core.tensor object at 0xfffee1982c60>], kws = {}
+
+    def call_function(self, node, fn, args, kws):
+        # Skip while tracing a triton-internal composite helper (see
+        # ``_INTERNAL_COMPOSITE_TRACE``): its inner ops are library internals,
+        # not user-facing calls.
+        if not _in_internal_composite():
+            try:
+                check_fn = fn
+                check_args = args
+                # Member-style calls (``x.sum()``, ``x.exp()``) bind the tensor as
+                # the first operand outside of ``args``; restore it logically for
+                # validation without mutating the arguments handed to the original
+                # implementation (which performs the same insertion itself).
+                if bound_method_types and isinstance(fn, bound_method_types):
+                    check_fn = fn.__func__
+                    check_args = [fn.__self__, *args]
+                else:
+                    self_obj = getattr(fn, "__self__", None)
+                    if self_obj is not None and _is_triton_value(self_obj):
+                        check_fn = getattr(fn, "__func__", fn)
+                        check_args = [self_obj, *args]
+    
+                rule_id = _resolve_entry_rule(check_fn)
+                if rule_id is not None:
+                    bucket = arch_bucket(getattr(getattr(self.builder, "options", None), "arch", None))
+                    validate(rule_id, list(check_args), bucket, fn=check_fn, kws=kws)
+            except UnsupportedDtypeError as exc:
+                # Re-raise the actual rejection attached to the user source node,
+                # mirroring how ``call_Function`` wraps builtin failures so the
+                # message points at the offending call rather than the compiler.
+                from triton import knobs
+    
+                if knobs.compilation.front_end_debugging:
+                    raise
+                from triton.compiler.errors import CompilationError
+    
+>               raise CompilationError(self.jit_fn.src, node, str(exc)) from None
+E               triton.compiler.errors.CompilationError: at 32:36:
+E                       logits = logits / temp
+E               
+E                   # fp32 is the default reduction dtype; fp64 is ~1/32-1/64x the throughput
+E                   # on H100/Ada/Blackwell and empirically indistinguishable for Gumbel-max.
+E                   if USE_FP64:
+E                       logits = logits.to(tl.float64)
+E                   if temp != 0.0:
+E                       if IS_DRAFTING:
+E                           pos = pos + _DRAFT_NOISE_SALT
+E                       if USE_FP64:
+E                           u = murmur3_uniform64(seed, pos, keys)
+E                           gumbel_noise = -tl.log(-tl.log(u))
+E                                                   ^
+E               operator 'log' does not support dtype 'float64' (operand #1); supported dtypes on Atlas A2 products/Atlas A3 products: float32. Please cast the operand to a supported dtype via tl.cast before calling 'log'.
+
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/backends/ascend/dtype_guard.py:524: CompilationError
+
+The above exception was the direct cause of the following exception:
+
+self = <triton.compiler.code_generator.CodeGenerator object at 0xfffee19484d0>
+node = <ast.Call object at 0xfffee1942e90>
+fn = JITFunction(validated_gumbel:gumbel_noised_argmax)
+args = [<triton.language.core.tensor object at 0xfffee194b050>, <triton.language.core.tensor object at 0xfffee194aff0>, <trit...5d9a0>, <triton.language.core.tensor object at 0xfffee195efc0>, <triton.language.core.tensor object at 0xfffee194ae40>]
+kws = {'APPLY_TEMPERATURE': constexpr[True], 'IS_DRAFTING': constexpr[True], 'USE_FP64': constexpr[True]}
+
+    def call_function(self, node, fn, args, kws):
+        # Skip while tracing a triton-internal composite helper (see
+        # ``_INTERNAL_COMPOSITE_TRACE``): its inner ops are library internals,
+        # not user-facing calls.
+        if not _in_internal_composite():
+            try:
+                check_fn = fn
+                check_args = args
+                # Member-style calls (``x.sum()``, ``x.exp()``) bind the tensor as
+                # the first operand outside of ``args``; restore it logically for
+                # validation without mutating the arguments handed to the original
+                # implementation (which performs the same insertion itself).
+                if bound_method_types and isinstance(fn, bound_method_types):
+                    check_fn = fn.__func__
+                    check_args = [fn.__self__, *args]
+                else:
+                    self_obj = getattr(fn, "__self__", None)
+                    if self_obj is not None and _is_triton_value(self_obj):
+                        check_fn = getattr(fn, "__func__", fn)
+                        check_args = [self_obj, *args]
+    
+                rule_id = _resolve_entry_rule(check_fn)
+                if rule_id is not None:
+                    bucket = arch_bucket(getattr(getattr(self.builder, "options", None), "arch", None))
+                    validate(rule_id, list(check_args), bucket, fn=check_fn, kws=kws)
+            except UnsupportedDtypeError as exc:
+                # Re-raise the actual rejection attached to the user source node,
+                # mirroring how ``call_Function`` wraps builtin failures so the
+                # message points at the offending call rather than the compiler.
+                from triton import knobs
+    
+                if knobs.compilation.front_end_debugging:
+                    raise
+                from triton.compiler.errors import CompilationError
+    
+                raise CompilationError(self.jit_fn.src, node, str(exc)) from None
+            except Exception:
+                # Validation must never break compilation; only explicit dtype
+                # rejections are allowed to propagate.
+                pass
+>       return original_call_function(self, node, fn, args, kws)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/backends/ascend/dtype_guard.py:529: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <triton.compiler.code_generator.CodeGenerator object at 0xfffee19484d0>
+fn = JITFunction(validated_gumbel:gumbel_noised_argmax)
+args = [<triton.language.core.tensor object at 0xfffee194b050>, <triton.language.core.tensor object at 0xfffee194aff0>, <trit...5d9a0>, <triton.language.core.tensor object at 0xfffee195efc0>, <triton.language.core.tensor object at 0xfffee194ae40>]
+kwargs = {'APPLY_TEMPERATURE': constexpr[True], 'IS_DRAFTING': constexpr[True], 'USE_FP64': constexpr[True]}
+caller_context = None
+
+    def call_jit_function(self, fn, args, kwargs, caller_context=None):
+        # Nested @jit helpers that ship inside triton itself (the Philox
+        # implementation behind tl.rand/tl.randint lives in
+        # triton/language/random.py) are library internals. Raise the internal
+        # flag for the duration of their trace so the uint32/uint64 arithmetic
+        # they are built from is not rejected as a standalone user op. The
+        # user-facing call itself (``tl.rand(...)`` in user code) is validated
+        # by the entry layer before this flag is raised.
+        if _is_triton_internal_fn(fn):
+            token = _INTERNAL_COMPOSITE_TRACE.set(_INTERNAL_COMPOSITE_TRACE.get() + 1)
+            try:
+                return original_call_jit_function(self, fn, args, kwargs, caller_context)
+            finally:
+                _INTERNAL_COMPOSITE_TRACE.reset(token)
+>       return original_call_jit_function(self, fn, args, kwargs, caller_context)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       triton.compiler.errors.CompilationError: at 61:11:
+E                   + row * logits_cache_stride_0
+E                   + col * logits_cache_stride_1
+E                   + block,
+E                   cached_logits,
+E                   mask=mask & (row >= 0),
+E               )
+E       
+E           seed = tl.load(seeds_ptr + req_state_idx, mask=is_valid_req, other=0)
+E           pos = tl.load(pos_ptr + token_idx)
+E           if logits_cache_ptr is not None:
+E               seed = spec_step_seed(seed, col)
+E           return gumbel_noised_argmax(
+E                  ^
+
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/backends/ascend/dtype_guard.py:550: CompilationError
+
+The above exception was the direct cause of the following exception:
+
+dtype = torch.float32, use_fp64 = True, sharded_cache = False
+per_token_col = False
+
+    @pytest.mark.parametrize("dtype", [torch.bfloat16, torch.float32])
+    @pytest.mark.parametrize("use_fp64", [False, True], ids=["fp32", "fp64"])
+    @pytest.mark.parametrize("sharded_cache", [False, True])
+    @pytest.mark.parametrize("per_token_col", [False, True])
+    def test_reduced_vocab_matches_dense_sampling_and_cache(
+        dtype: torch.dtype, use_fp64: bool, sharded_cache: bool, per_token_col: bool
+    ):
+        """Mapping preserves target-keyed noise, ties, and verifier-cache contents."""
+        torch.manual_seed(42)
+        num_tokens, draft_vocab, target_vocab = 8, 1031, 4099
+        # Unordered, excludes target id zero, and crosses sampler block boundaries.
+        mapping = torch.randperm(target_vocab - 1, device=DEVICE)[:draft_vocab] + 1
+        logits = torch.randn(num_tokens, draft_vocab + 1, device=DEVICE, dtype=dtype)[
+            :, 1:
+        ]
+        logits[0].zero_()
+        logits[1].fill_(float("-inf"))
+        logits[2, 0] = logits[2, -1] = float("nan")
+        logits[3].zero_()
+        logits[4, 0] = logits[4, -1] = float("inf")
+        idx_mapping = torch.tensor([7, 2, -1, 5, 0, 4, 6, 1], device=DEVICE)
+        temperature = torch.tensor([0.7, 1.0, 0.0, 1.5, 0.5, 0.0, 2.0, 0.0], device=DEVICE)
+        seeds = torch.arange(8, device=DEVICE, dtype=torch.int64) + 2026
+        positions = torch.arange(num_tokens, device=DEVICE, dtype=torch.int64) + 17
+        row_mapping = None
+        num_rows = 8
+        if sharded_cache:
+            row_mapping = torch.tensor([2, -1, 0, 3, -1, 1, -1, 4], device=DEVICE)
+            num_rows = 5
+        cache = torch.full(
+            (num_rows, 3, target_vocab), float("-inf"), device=DEVICE, dtype=dtype
+        )
+        dense_cache = cache.clone()
+        dense_logits = torch.full(
+            (num_tokens, target_vocab), float("-inf"), device=DEVICE, dtype=dtype
+        )
+        dense_logits.index_copy_(1, mapping, logits)
+        cols = torch.tensor(1, dtype=torch.int32, device=DEVICE)
+        if per_token_col:
+            cols = torch.arange(num_tokens, dtype=torch.int32, device=DEVICE) % 3
+        kwargs = dict(
+            apply_temperature=True,
+            is_drafting=True,
+            logits_cache_col=cols,
+            logits_cache_row_mapping=row_mapping,
+            use_fp64=use_fp64,
+        )
+>       expected = gumbel_sample(
+            dense_logits,
+            idx_mapping,
+            temperature,
+            seeds,
+            positions,
+            logits_cache=dense_cache,
+            **kwargs,
+        )
+
+../model_pr/vllm-dspark-upstream-20261130/tests/v1/worker/test_gpu_gumbel_sample.py:581: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+vllm_dspark_upstream_20261130/baseline_gumbel.py:451: in gumbel_sample
+    _gumbel_sample_kernel[(num_tokens, num_blocks)](
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/runtime/jit.py:370: in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/runtime/jit.py:736: in run
+    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/runtime/jit.py:865: in _do_compile
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/compiler/compiler.py:305: in compile
+    module = src.make_ir(target, options, codegen_fns, module_map, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/compiler/compiler.py:81: in make_ir
+    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/backends/ascend/dtype_guard.py:529: in call_function
+    return original_call_function(self, node, fn, args, kws)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <triton.compiler.code_generator.CodeGenerator object at 0xfffee1af3650>
+fn = JITFunction(validated_gumbel:gumbel_block_argmax)
+args = [<triton.language.core.tensor object at 0xfffee19488f0>, <triton.language.core.tensor object at 0xfffee1948ce0>, <trit...>, <triton.language.core.tensor object at 0xfffee1b22270>, <triton.language.core.tensor object at 0xfffee1b223f0>, ...]
+kwargs = {'APPLY_TEMPERATURE': constexpr[True], 'IS_DRAFTING': constexpr[True], 'PER_TOKEN_COL': constexpr[False], 'USE_FP64': constexpr[True]}
+caller_context = None
+
+    def call_jit_function(self, fn, args, kwargs, caller_context=None):
+        # Nested @jit helpers that ship inside triton itself (the Philox
+        # implementation behind tl.rand/tl.randint lives in
+        # triton/language/random.py) are library internals. Raise the internal
+        # flag for the duration of their trace so the uint32/uint64 arithmetic
+        # they are built from is not rejected as a standalone user op. The
+        # user-facing call itself (``tl.rand(...)`` in user code) is validated
+        # by the entry layer before this flag is raised.
+        if _is_triton_internal_fn(fn):
+            token = _INTERNAL_COMPOSITE_TRACE.set(_INTERNAL_COMPOSITE_TRACE.get() + 1)
+            try:
+                return original_call_jit_function(self, fn, args, kwargs, caller_context)
+            finally:
+                _INTERNAL_COMPOSITE_TRACE.reset(token)
+>       return original_call_jit_function(self, fn, args, kwargs, caller_context)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       triton.compiler.errors.CompilationError: at 46:17:
+E           logits = tl.load(
+E               logits_ptr + token_idx * logits_stride + block,
+E               mask=mask,
+E               other=float("-inf"),
+E           )
+E           if HAS_BIAS:
+E               # Rounded to the logits dtype, as `logits + bias` would be.
+E               bias = tl.load(bias_ptr + token_idx * bias_stride + block, mask=mask, other=0.0)
+E               logits = (logits.to(tl.float32) + bias.to(tl.float32)).to(logits.dtype)
+E           logits = logits.to(tl.float32)
+E       
+E           value, idx = gumbel_block_argmax(
+E                        ^
+
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/backends/ascend/dtype_guard.py:550: CompilationError
+----------------------------- Captured stderr call -----------------------------
+[W1130 07:51:02.813202640 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+=============================== warnings summary ===============================
+../../../usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13
+  /usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+
+../../../usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35
+  /usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+
+../../../usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49
+  /usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED vllm_dspark_upstream_20261130/test_native_mapping.py::test_reduced_vocab_matches_dense_sampling_and_cache[False-False-fp64-dtype1]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 12 deselected, 3 warnings in 17.08s

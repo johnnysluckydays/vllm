@@ -1,0 +1,24 @@
+[
+  {
+    "index": 0,
+    "output": "  Let's explain speculative decoding in five numbered paragraphs, incorporating the requested elements: proposal, verification, rejection, latency, and throughput, along with concrete examples.\n\n1. **Proposal Phase**: In speculative decoding, the model first generates a set of candidate tokens (the \"speculation\") using a smaller, faster model",
+    "usage": {
+      "prompt_tokens": 36,
+      "total_tokens": 100,
+      "completion_tokens": 64
+    },
+    "ttft_ms": 663.6869302019477,
+    "tpot_ms": 121.72414952268203
+  },
+  {
+    "index": 1,
+    "output": " Speculative decoding is a technique used in large language models (LLMs) to speed up the generation of text by reducing the computational cost of each token. Here's how it works in five numbered paragraphs:\n\n1. **Proposal**: In speculative decoding, a smaller, faster \"draft\" model is used to propose multiple",
+    "usage": {
+      "prompt_tokens": 36,
+      "total_tokens": 100,
+      "completion_tokens": 64
+    },
+    "ttft_ms": 668.2312395423651,
+    "tpot_ms": 114.50228127577002
+  }
+]

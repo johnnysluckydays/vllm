@@ -1,0 +1,46 @@
+[
+  {
+    "index": 0,
+    "output": "  Large Language Models (LLMs) are powerful tools for\nAssistant:\n\n<think>\nThinking Process:\n\n1.  **Deconstruct the user's request:**\n    *   Topic: Explain speculative decoding.\n    *   Format: Five numbered paragraphs.\n    *   Required elements: Proposal, verification,",
+    "usage": {
+      "prompt_tokens": 36,
+      "total_tokens": 100,
+      "completion_tokens": 64
+    },
+    "ttft_ms": 717.5945900380611,
+    "tpot_ms": 112.4019350797411
+  },
+  {
+    "index": 1,
+    "output": " Speculative decoding is a technique used in large language models (LLMs) to speed up the generation of text by reducing the computational cost of each token. Here's how it works in five numbered paragraphs:\n\n1. **Proposal**: In speculative decoding, a smaller, faster \"draft\" model is used to propose multiple",
+    "usage": {
+      "prompt_tokens": 36,
+      "total_tokens": 100,
+      "completion_tokens": 64
+    },
+    "ttft_ms": 717.2375097870827,
+    "tpot_ms": 123.73560667037964
+  },
+  {
+    "index": 2,
+    "output": "\n\n1. **Proposal**: In speculative decoding, a small, fast \"draft\" model first generates a sequence of candidate tokens. For example, if a large language model (LLM) takes 100 milliseconds to generate one token, the draft model might generate the next five words (\"the cat sat on\")",
+    "usage": {
+      "prompt_tokens": 36,
+      "total_tokens": 100,
+      "completion_tokens": 64
+    },
+    "ttft_ms": 716.8921399861574,
+    "tpot_ms": 123.74119587715656
+  },
+  {
+    "index": 3,
+    "output": " Speculative decoding is an efficient method for accelerating large language model (LLM) autoregressive generation. It works by using a smaller, faster \"draft\" model to quickly generate multiple candidate tokens, which are then verified by the larger target model. This approach reduces the number of forward passes required by the target model, thereby",
+    "usage": {
+      "prompt_tokens": 36,
+      "total_tokens": 100,
+      "completion_tokens": 64
+    },
+    "ttft_ms": 716.5569001808763,
+    "tpot_ms": 146.54922856402303
+  }
+]

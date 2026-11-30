@@ -1,0 +1,46 @@
+[
+  {
+    "index": 0,
+    "output": "  Large Language Models (LLMs) are powerful tools for\nAssistant:\n\n<think>\nThinking Process:\n\n1.  **Deconstruct the user's request:**\n    *   Topic: Explain speculative decoding.\n    *   Format: Five numbered paragraphs.\n    *   Required elements: Proposal, verification,",
+    "usage": {
+      "prompt_tokens": 36,
+      "total_tokens": 100,
+      "completion_tokens": 64
+    },
+    "ttft_ms": 646.2706001475453,
+    "tpot_ms": 102.82109952753498
+  },
+  {
+    "index": 1,
+    "output": " Speculative decoding is a technique used in large language models (LLMs) to speed up the generation of text by reducing the computational cost of each token. Here's how it works in five numbered paragraphs:\n\n1. **Proposal**: In speculative decoding, a smaller, faster \"draft\" model is used to propose multiple",
+    "usage": {
+      "prompt_tokens": 36,
+      "total_tokens": 100,
+      "completion_tokens": 64
+    },
+    "ttft_ms": 645.9494698792696,
+    "tpot_ms": 113.05170985204833
+  },
+  {
+    "index": 2,
+    "output": "\n\n1. **Proposal**: In speculative decoding, a small, fast \"draft\" model generates a sequence of candidate tokens ahead of the time the main \"target\" model processes them. For example, if the target model is a large 70-billion parameter LLM, a lightweight 3-billion parameter model might quickly",
+    "usage": {
+      "prompt_tokens": 36,
+      "total_tokens": 100,
+      "completion_tokens": 64
+    },
+    "ttft_ms": 645.5493792891502,
+    "tpot_ms": 128.39457318778074
+  },
+  {
+    "index": 3,
+    "output": " Sure! Here\u2019s a breakdown of how speculative decoding works:\n\n1. **Proposal**: Speculative decoding uses a smaller \"draft\" model to quickly propose several tokens at once. Instead of generating one token at a time like a standard LLM, the draft model predicts the next few tokens in the sequence. For example",
+    "usage": {
+      "prompt_tokens": 36,
+      "total_tokens": 100,
+      "completion_tokens": 64
+    },
+    "ttft_ms": 645.2464796602726,
+    "tpot_ms": 113.05588699640735
+  }
+]

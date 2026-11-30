@@ -1,0 +1,17 @@
+{
+  "vllm:spec_decode_num_drafts_total{engine=\"0\",model_name=\"qwen3.6\"}": 1496.0,
+  "vllm:spec_decode_num_draft_tokens_total{engine=\"0\",model_name=\"qwen3.6\"}": 10472.0,
+  "vllm:spec_decode_num_accepted_tokens_total{engine=\"0\",model_name=\"qwen3.6\"}": 2784.0,
+  "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"qwen3.6\",position=\"0\"}": 1100.0,
+  "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"qwen3.6\",position=\"1\"}": 737.0,
+  "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"qwen3.6\",position=\"2\"}": 407.0,
+  "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"qwen3.6\",position=\"3\"}": 250.0,
+  "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"qwen3.6\",position=\"4\"}": 134.0,
+  "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"qwen3.6\",position=\"5\"}": 93.0,
+  "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"qwen3.6\",position=\"6\"}": 63.0,
+  "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"qwen3.6\"}": 0.0,
+  "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"qwen3.6\"}": 66.0,
+  "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"qwen3.6\"}": 0.0,
+  "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"qwen3.6\"}": 0.0,
+  "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"qwen3.6\"}": 0.0
+}

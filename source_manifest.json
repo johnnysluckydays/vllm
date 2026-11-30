@@ -1,0 +1,17 @@
+{
+  "base": "3acad5955faf70d2e64a0f56ca15aef685d870b2",
+  "head": "4bb20c7481b9faa8276c627b9b6ed81a9a346c48",
+  "files": {
+    "vllm/v1/worker/gpu/sample/gumbel.py": "d8ed13ac71b3974ca9511041fc1f90c0ce1cf07163eee4b100cdd4ec43db5cb7",
+    "vllm/v1/worker/gpu/spec_decode/dspark/speculator.py": "5b33fbf57cef70efad14d5a84ef79da7351c0b0bc281e04458a3531c81bceabf",
+    "tests/v1/worker/test_gpu_gumbel_sample.py": "332c72a583b9a66da45be8060401249956e216ea742e5a55e3752bcb3339bc71"
+  },
+  "runtime_base": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+  "ascend_base": "3638df5174b581fd8df3818ffbb665f665092070",
+  "modified_dspark_methods_ast_equal": true,
+  "sampler_byte_identical_to_pr": true,
+  "gpu_validation": false,
+  "hardware": "2x Ascend 910B3 (A2), TP2",
+  "mode": "eager, async, prefix cache, K7, max_num_seqs16, max_model_len8192, max_num_batched_tokens2048",
+  "runtime": "torch 2.10.0+cpu, torch_npu 2.10.0.post7, Triton Ascend 3.6.0, CANN 9.3.0"
+}

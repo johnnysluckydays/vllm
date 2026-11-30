@@ -1,0 +1,92 @@
+[
+  {
+    "concurrency": 1,
+    "requests": 2,
+    "output_tokens": 128,
+    "elapsed_s": 17.02973044011742,
+    "output_tok_s": 7.51626694562744,
+    "ttft_ms": 669.4810898043215,
+    "tpot_ms": 124.52300682309128,
+    "repeat": 0
+  },
+  {
+    "concurrency": 4,
+    "requests": 4,
+    "output_tokens": 256,
+    "elapsed_s": 9.95144958049059,
+    "output_tok_s": 25.724895446576703,
+    "ttft_ms": 717.0702849980444,
+    "tpot_ms": 126.60699154782507,
+    "repeat": 0
+  },
+  {
+    "concurrency": 16,
+    "requests": 16,
+    "output_tokens": 1024,
+    "elapsed_s": 9.949318249709904,
+    "output_tok_s": 102.92162480880106,
+    "ttft_ms": 718.7425107113086,
+    "tpot_ms": 121.30517145851627,
+    "repeat": 0
+  },
+  {
+    "concurrency": 1,
+    "requests": 2,
+    "output_tokens": 128,
+    "elapsed_s": 16.919820880517364,
+    "output_tok_s": 7.565091906344466,
+    "ttft_ms": 688.4986450895667,
+    "tpot_ms": 123.34786364365192,
+    "repeat": 1
+  },
+  {
+    "concurrency": 4,
+    "requests": 4,
+    "output_tokens": 256,
+    "elapsed_s": 9.425089590251446,
+    "output_tok_s": 27.16154552682298,
+    "ttft_ms": 684.5903175417334,
+    "tpot_ms": 121.028197219684,
+    "repeat": 1
+  },
+  {
+    "concurrency": 16,
+    "requests": 16,
+    "output_tokens": 1024,
+    "elapsed_s": 9.484554519876838,
+    "output_tok_s": 107.96500751342586,
+    "ttft_ms": 687.4846045393497,
+    "tpot_ms": 120.08034412763895,
+    "repeat": 1
+  },
+  {
+    "concurrency": 1,
+    "requests": 2,
+    "output_tokens": 128,
+    "elapsed_s": 17.612490359693766,
+    "output_tok_s": 7.267569627344034,
+    "ttft_ms": 703.6172500811517,
+    "tpot_ms": 128.6055467475856,
+    "repeat": 2
+  },
+  {
+    "concurrency": 4,
+    "requests": 4,
+    "output_tokens": 256,
+    "elapsed_s": 9.55876584071666,
+    "output_tok_s": 26.781700092446936,
+    "ttft_ms": 701.2976801488549,
+    "tpot_ms": 121.41144138553904,
+    "repeat": 2
+  },
+  {
+    "concurrency": 16,
+    "requests": 16,
+    "output_tokens": 1024,
+    "elapsed_s": 10.51687062997371,
+    "output_tok_s": 97.36736677938576,
+    "ttft_ms": 721.942430594936,
+    "tpot_ms": 123.7254777002991,
+    "repeat": 2
+  }
+]

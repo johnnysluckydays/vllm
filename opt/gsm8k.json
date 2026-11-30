@@ -1,0 +1,480 @@
+{
+  "summary": {
+    "count": 10,
+    "correct": 10,
+    "truncated": 0,
+    "unparsed": 0
+  },
+  "results": [
+    {
+      "index": 0,
+      "gold": "18",
+      "prediction": "18",
+      "correct": true,
+      "response": {
+        "id": "chatcmpl-bcfe457915de7d17",
+        "object": "chat.completion",
+        "created": 1796026139,
+        "model": "qwen3.6",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To determine how much Janet makes at the farmers' market, we need to calculate how many eggs are left after she has consumed some for herself and used some for baking.\n\n1.  **Total eggs laid per day:** 16\n2.  **Eggs eaten for breakfast:** 3\n3.  **Eggs used for baking muffins:** 4\n\nFirst, calculate the total number of eggs used by Janet:\n$$3 \\text{ (breakfast)} + 4 \\text{ (baking)} = 7 \\text{ eggs used}$$\n\nNext, calculate the remaining eggs sold at the market:\n$$16 \\text{ (total)} - 7 \\text{ (used)} = 9 \\text{ eggs remaining}$$\n\nFinally, calculate the revenue from selling the remaining eggs at $2 per egg:\n$$9 \\text{ eggs} \\times \\$2/\\text{egg} = \\$18$$\n\nJanet makes $18 every day at the farmers' market.\n\n#### 18",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp2-ep-84f7935c",
+        "usage": {
+          "prompt_tokens": 91,
+          "total_tokens": 313,
+          "completion_tokens": 222,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "index": 1,
+      "gold": "3",
+      "prediction": "3",
+      "correct": true,
+      "response": {
+        "id": "chatcmpl-89f312c058cf8098",
+        "object": "chat.completion",
+        "created": 1796026139,
+        "model": "qwen3.6",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To find the total number of bolts of fiber needed for the robe, we can break down the problem as follows:\n\n1.  **Blue fiber:** The problem states that the robe takes 2 bolts of blue fiber.\n2.  **White fiber:** The problem states that the robe takes \"half that much\" white fiber. \"That much\" refers to the amount of blue fiber.\n    *   Half of 2 bolts is $2 / 2 = 1$ bolt of white fiber.\n3.  **Total fiber:** Add the amount of blue fiber and white fiber together.\n    *   Total = Blue bolts + White bolts\n    *   Total = $2 + 1 = 3$ bolts\n\nTherefore, the total number of bolts is 3.\n\n#### 3",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp2-ep-84f7935c",
+        "usage": {
+          "prompt_tokens": 52,
+          "total_tokens": 219,
+          "completion_tokens": 167,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "index": 2,
+      "gold": "70000",
+      "prediction": "70000",
+      "correct": true,
+      "response": {
+        "id": "chatcmpl-804dddb583335db4",
+        "object": "chat.completion",
+        "created": 1796026139,
+        "model": "qwen3.6",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To determine Josh's profit, we need to calculate his total costs and the final selling price of the house.\n\n**Step 1: Calculate Total Cost**\nJosh's total investment includes the purchase price of the house and the cost of repairs.\n$$ \\text{Total Cost} = \\text{Purchase Price} + \\text{Repair Costs} $$\n$$ \\text{Total Cost} = \\$80,000 + \\$50,000 = \\$130,000 $$\n\n**Step 2: Calculate the New Value of the House**\nThe problem states that the repairs \"increased the value of the house by 150%\". This phrasing can be interpreted in two ways:\n1.  The value increased *by* 150% of the original value.\n2.  The value became 150% of the original value (an increase *to* 150%).\n\nStandard English usage of \"increased by\" implies addition to the original amount. Therefore, the new value is the original value plus 150% of the original value.\n\nFirst, we need to determine the base value on which the percentage is calculated. Usually, in real estate flipping contexts, \"value of the house\" refers to its market value before repairs. Let's assume the initial market value was roughly equal to the purchase price (a common assumption in such math problems unless a separate pre-repair market value is given). So, the original value is $\\$80,000$.\n\n$$ \\text{Increase in Value} = 150\\% \\times \\$80,000 = 1.5 \\times \\$80,000 = \\$120,000 $$\n\n$$ \\text{New Value} = \\text{Original Value} + \\text{Increase in Value} $$\n$$ \\text{New Value} = \\$80,000 + \\$120,000 = \\$200,000 $$\n\n*(Note: Even if one interpreted \"increased the value... by 150%\" as the final value being 150% of the cost basis, the standard interpretation of \"increase by x%\" is $1 + x$. Let's stick with the standard interpretation: New Value = Original Value * (1 + 1.50).)*\n\n**Step 3: Calculate Profit**\nProfit is the difference between the selling price (New Value) and the Total Cost.\n\n$$ \\text{Profit} = \\text{Selling Price} - \\text{Total Cost} $$\n$$ \\text{Profit} = \\$200,000 - \\$130,000 $$\n$$ \\text{Profit} = \\$70,000 $$\n\n**Alternative Interpretation Check:**\nIf the problem meant the value *became* 150% of the original (a 50% increase), the new value would be $1.5 \\times 80,000 = 120,000$. Profit would be $120,000 - 130,000 = -10,000$ (a loss). Given the context of \"trying to flip a house\" and asking for profit, a loss is possible but less likely intended for a standard arithmetic problem unless specified. The phrase \"increased by 150%\" strictly means adding 150% to the original.\n\nLet's double-check the base. Does \"value of the house\" refer to the purchase price ($80k) or the cost basis ($130k)? Usually, \"value\" refers to market value. The repairs increased the *market value*. The market value before repairs is assumed to be the purchase price of $80,000.\nIncrease = $1.50 \\times 80,000 = 120,000$.\nNew Market Value = $80,000 + 120,000 = 200,000$.\nTotal Cost = $130,000$.\nProfit = $200,000 - 130,000 = 70,000$.\n\n#### 70000",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp2-ep-84f7935c",
+        "usage": {
+          "prompt_tokens": 83,
+          "total_tokens": 1014,
+          "completion_tokens": 931,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "index": 3,
+      "gold": "540",
+      "prediction": "540",
+      "correct": true,
+      "response": {
+        "id": "chatcmpl-a28b5ad1b9803686",
+        "object": "chat.completion",
+        "created": 1796026139,
+        "model": "qwen3.6",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To find the total meters James runs in a week, we can break the problem down into two steps:\n\n1.  **Calculate the distance run in a single session:**\n    James runs 3 sprints, and each sprint is 60 meters long.\n    $$3 \\text{ sprints} \\times 60 \\text{ meters/sprint} = 180 \\text{ meters per session}$$\n\n2.  **Calculate the total distance run in a week:**\n    James runs these sessions 3 times a week.\n    $$180 \\text{ meters/session} \\times 3 \\text{ sessions/week} = 540 \\text{ meters}$$\n\nTherefore, James runs a total of 540 meters a week.\n\n#### 540",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp2-ep-84f7935c",
+        "usage": {
+          "prompt_tokens": 61,
+          "total_tokens": 233,
+          "completion_tokens": 172,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "index": 4,
+      "gold": "20",
+      "prediction": "20",
+      "correct": true,
+      "response": {
+        "id": "chatcmpl-92aeab79bc0ec74b",
+        "object": "chat.completion",
+        "created": 1796026149,
+        "model": "qwen3.6",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To determine how many cups of feed Wendi needs to give her chickens in the final meal, we can follow these steps:\n\n**Step 1: Calculate the total amount of feed required for the day.**\nWendi has 20 chickens. Each chicken needs 3 cups of feed per day.\n$$ \\text{Total daily feed} = 20 \\text{ chickens} \\times 3 \\text{ cups/chicken} = 60 \\text{ cups} $$\n\n**Step 2: Calculate the amount of feed already given.**\nIn the morning, she gave 15 cups.\nIn the afternoon, she gave 25 cups.\n$$ \\text{Feed given so far} = 15 \\text{ cups} + 25 \\text{ cups} = 40 \\text{ cups} $$\n\n**Step 3: Calculate the remaining feed needed for the final meal.**\nSubtract the feed already given from the total daily requirement.\n$$ \\text{Feed for final meal} = \\text{Total daily feed} - \\text{Feed given so far} $$\n$$ \\text{Feed for final meal} = 60 \\text{ cups} - 40 \\text{ cups} = 20 \\text{ cups} $$\n\n**Verification:**\nThe problem states the feed is given in three separate meals.\nMeal 1: 15 cups\nMeal 2: 25 cups\nMeal 3: 20 cups\nTotal: $15 + 25 + 20 = 60$ cups.\nPer chicken: $60 / 20 = 3$ cups. This matches the requirement.\n\n#### 20",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp2-ep-84f7935c",
+        "usage": {
+          "prompt_tokens": 137,
+          "total_tokens": 502,
+          "completion_tokens": 365,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "index": 5,
+      "gold": "64",
+      "prediction": "64",
+      "correct": true,
+      "response": {
+        "id": "chatcmpl-9e755f1f9dedc4de",
+        "object": "chat.completion",
+        "created": 1796026151,
+        "model": "qwen3.6",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To solve this problem, we need to calculate the total cost of 16 glasses based on the pricing rules provided.\n\n**1. Understand the Pricing Structure:**\n*   The first glass costs $5.\n*   Every second glass costs 60% of the price of a regular glass.\n*   Regular glass price = $5.\n*   Discounted glass price = $5 \\times 0.60 = $3.\n\nThe pattern of prices for the glasses Kylar buys is:\n*   Glass 1: $5\n*   Glass 2: $3\n*   Glass 3: $5\n*   Glass 4: $3\n*   ...and so on.\n\nEssentially, odd-numbered glasses cost $5, and even-numbered glasses cost $3.\n\n**2. Determine the Number of Each Type of Glass:**\nKylar wants to buy 16 glasses in total. Since the pattern repeats every 2 glasses, we can divide the total number of glasses by 2 to find out how many pairs of (one regular, one discounted) glasses there are.\n\n*   Total glasses = 16\n*   Number of pairs = $16 / 2 = 8$ pairs.\n\nIn each pair, there is:\n*   1 glass at $5\n*   1 glass at $3\n\nTherefore, across 8 pairs:\n*   Number of $5 glasses = 8\n*   Number of $3 glasses = 8\n\n**3. Calculate the Total Cost:**\n*   Cost of $5 glasses: $8 \\times 5 = 40$\n*   Cost of $3 glasses: $8 \\times 3 = 24$\n\nTotal Cost = $40 + 24$\n\n**4. Final Summation:**\n$$40 + 24 = 64$$\n\nKylar needs to pay $64 for the 16 glasses.\n\n#### 64",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp2-ep-84f7935c",
+        "usage": {
+          "prompt_tokens": 81,
+          "total_tokens": 507,
+          "completion_tokens": 426,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "index": 6,
+      "gold": "260",
+      "prediction": "260",
+      "correct": true,
+      "response": {
+        "id": "chatcmpl-b366d79e5a6b467b",
+        "object": "chat.completion",
+        "created": 1796026156,
+        "model": "qwen3.6",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To find the total number of sheep, we need to determine the number of sheep in each city based on the given relationships.\n\n1.  **Seattle**: We are given that Seattle has 20 sheep.\n    $$S = 20$$\n\n2.  **Charleston**: Charleston has 4 times as many sheep as Seattle.\n    $$C = 4 \\times S$$\n    $$C = 4 \\times 20 = 80$$\n\n3.  **Toulouse**: Toulouse has twice as many sheep as Charleston.\n    $$T = 2 \\times C$$\n    $$T = 2 \\times 80 = 160$$\n\n4.  **Total**: Now, we sum the number of sheep in all three cities.\n    $$Total = S + C + T$$\n    $$Total = 20 + 80 + 160$$\n    $$Total = 100 + 160$$\n    $$Total = 260$$\n\n#### 260",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp2-ep-84f7935c",
+        "usage": {
+          "prompt_tokens": 67,
+          "total_tokens": 293,
+          "completion_tokens": 226,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "index": 7,
+      "gold": "160",
+      "prediction": "160",
+      "correct": true,
+      "response": {
+        "id": "chatcmpl-b826a8c0b66ae954",
+        "object": "chat.completion",
+        "created": 1796026171,
+        "model": "qwen3.6",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To determine the total time it takes for Carla to download the file, we need to break the process down into two phases: the failed attempt and the successful attempt.\n\n**Phase 1: The Failed Attempt**\n\n1.  **Download progress before restart:**\n    The file is 200 GB. The restart happens 40% of the way through.\n    $$ \\text{Data downloaded} = 200 \\text{ GB} \\times 0.40 = 80 \\text{ GB} $$\n\n2.  **Time taken to download the first 80 GB:**\n    The download speed is 2 GB/minute.\n    $$ \\text{Time}_1 = \\frac{80 \\text{ GB}}{2 \\text{ GB/min}} = 40 \\text{ minutes} $$\n\n3.  **Update installation time:**\n    The restart and update installation take 20 minutes.\n\n4.  **Total time for Phase 1:**\n    $$ \\text{Total Time}_{\\text{Phase 1}} = 40 \\text{ minutes} + 20 \\text{ minutes} = 60 \\text{ minutes} $$\n\nAfter this phase, Carla has to restart the download from the beginning.\n\n**Phase 2: The Successful Attempt**\n\n1.  **Data to download:**\n    Since she starts from the beginning, she must download the full 200 GB.\n\n2.  **Time taken to download the full 200 GB:**\n    The download speed is still 2 GB/minute.\n    $$ \\text{Time}_2 = \\frac{200 \\text{ GB}}{2 \\text{ GB/min}} = 100 \\text{ minutes} $$\n\n**Total Time Calculation**\n\nTo find the total time, we sum the time spent in Phase 1 and Phase 2:\n\n$$ \\text{Total Time} = \\text{Total Time}_{\\text{Phase 1}} + \\text{Time}_2 $$\n$$ \\text{Total Time} = 60 \\text{ minutes} + 100 \\text{ minutes} $$\n$$ \\text{Total Time} = 160 \\text{ minutes} $$\n\n#### 160",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp2-ep-84f7935c",
+        "usage": {
+          "prompt_tokens": 96,
+          "total_tokens": 587,
+          "completion_tokens": 491,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "index": 8,
+      "gold": "45",
+      "prediction": "45",
+      "correct": true,
+      "response": {
+        "id": "chatcmpl-b4c1e36b2321d0d9",
+        "object": "chat.completion",
+        "created": 1796026172,
+        "model": "qwen3.6",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To determine how far John is from home at the end of the 4 hours, we need to calculate his total displacement from his starting point (home) after both legs of his journey.\n\n**Step 1: Calculate the distance John drove away from home.**\nJohn drives for 3 hours at a speed of 60 mph.\n$$ \\text{Distance}_1 = \\text{Speed}_1 \\times \\text{Time}_1 $$\n$$ \\text{Distance}_1 = 60 \\text{ mph} \\times 3 \\text{ hours} = 180 \\text{ miles} $$\n\nAt this point, John is 180 miles away from home. He then turns around to head back.\n\n**Step 2: Calculate the distance John drives back towards home during the second 4-hour period.**\nThe second leg of the journey lasts for 4 hours total. We break this down into three parts:\n\n1.  **First 2 hours (Standstill traffic):**\n    Speed = 0 mph.\n    $$ \\text{Distance}_{2a} = 0 \\text{ mph} \\times 2 \\text{ hours} = 0 \\text{ miles} $$\n\n2.  **Next half-hour (30 mph):**\n    Time = 0.5 hours.\n    Speed = 30 mph.\n    $$ \\text{Distance}_{2b} = 30 \\text{ mph} \\times 0.5 \\text{ hours} = 15 \\text{ miles} $$\n\n3.  **Remaining time (80 mph):**\n    Total time for the second leg is 4 hours.\n    Time already spent = 2 hours + 0.5 hours = 2.5 hours.\n    Remaining time = $4 - 2.5 = 1.5$ hours.\n    Speed = 80 mph.\n    $$ \\text{Distance}_{2c} = 80 \\text{ mph} \\times 1.5 \\text{ hours} = 120 \\text{ miles} $$\n\n**Step 3: Calculate total distance driven back towards home.**\n$$ \\text{Total Distance Back} = \\text{Distance}_{2a} + \\text{Distance}_{2b} + \\text{Distance}_{2c} $$\n$$ \\text{Total Distance Back} = 0 + 15 + 120 = 135 \\text{ miles} $$\n\n**Step 4: Calculate the final distance from home.**\nJohn started 180 miles away from home and drove 135 miles back towards home.\n$$ \\text{Final Distance} = \\text{Initial Distance from Home} - \\text{Total Distance Back} $$\n$$ \\text{Final Distance} = 180 \\text{ miles} - 135 \\text{ miles} = 45 \\text{ miles} $$\n\nJohn is 45 miles away from home.\n\n#### 45",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp2-ep-84f7935c",
+        "usage": {
+          "prompt_tokens": 130,
+          "total_tokens": 777,
+          "completion_tokens": 647,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "index": 9,
+      "gold": "460",
+      "prediction": "460",
+      "correct": true,
+      "response": {
+        "id": "chatcmpl-a5fe36a4ccf807ab",
+        "object": "chat.completion",
+        "created": 1796026182,
+        "model": "qwen3.6",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "To calculate Eliza's earnings for the week, we need to split her work hours into regular hours and overtime hours.\n\n**1. Identify Regular and Overtime Hours:**\n*   Total hours worked: 45 hours\n*   Regular hours (first 40 hours): 40 hours\n*   Overtime hours (hours worked beyond 40): $45 - 40 = 5$ hours\n\n**2. Calculate Regular Earnings:**\n*   Regular hourly rate: $10\n*   Regular earnings = Regular hours $\\times$ Regular hourly rate\n*   Regular earnings = $40 \\times 10 = \\$400$\n\n**3. Calculate Overtime Earnings:**\n*   Overtime hourly rate = $1.2 \\times$ Regular hourly rate\n*   Overtime hourly rate = $1.2 \\times 10 = \\$12$\n*   Overtime earnings = Overtime hours $\\times$ Overtime hourly rate\n*   Overtime earnings = $5 \\times 12 = \\$60$\n\n**4. Calculate Total Earnings:**\n*   Total earnings = Regular earnings + Overtime earnings\n*   Total earnings = $400 + 60 = \\$460$\n\n#### 460",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp2-ep-84f7935c",
+        "usage": {
+          "prompt_tokens": 86,
+          "total_tokens": 361,
+          "completion_tokens": 275,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    }
+  ]
+}

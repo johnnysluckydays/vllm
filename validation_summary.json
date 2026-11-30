@@ -1,0 +1,238 @@
+{
+  "manifest": {
+    "base": "3acad5955faf70d2e64a0f56ca15aef685d870b2",
+    "head": "4bb20c7481b9faa8276c627b9b6ed81a9a346c48",
+    "files": {
+      "vllm/v1/worker/gpu/sample/gumbel.py": "d8ed13ac71b3974ca9511041fc1f90c0ce1cf07163eee4b100cdd4ec43db5cb7",
+      "vllm/v1/worker/gpu/spec_decode/dspark/speculator.py": "5b33fbf57cef70efad14d5a84ef79da7351c0b0bc281e04458a3531c81bceabf",
+      "tests/v1/worker/test_gpu_gumbel_sample.py": "332c72a583b9a66da45be8060401249956e216ea742e5a55e3752bcb3339bc71"
+    },
+    "runtime_base": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "ascend_base": "3638df5174b581fd8df3818ffbb665f665092070",
+    "modified_dspark_methods_ast_equal": true,
+    "sampler_byte_identical_to_pr": true,
+    "gpu_validation": false,
+    "hardware": "2x Ascend 910B3 (A2), TP2",
+    "mode": "eager, async, prefix cache, K7, max_num_seqs16, max_model_len8192, max_num_batched_tokens2048",
+    "runtime": "torch 2.10.0+cpu, torch_npu 2.10.0.post7, Triton Ascend 3.6.0, CANN 9.3.0"
+  },
+  "serving": [
+    {
+      "concurrency": 1,
+      "base": {
+        "output_tok_s": {
+          "median": 7.51626694562744,
+          "min": 7.267569627344034,
+          "max": 7.565091906344466
+        },
+        "ttft_ms": {
+          "median": 688.4986450895667,
+          "min": 669.4810898043215,
+          "max": 703.6172500811517
+        },
+        "tpot_ms": {
+          "median": 124.52300682309128,
+          "min": 123.34786364365192,
+          "max": 128.6055467475856
+        }
+      },
+      "opt": {
+        "output_tok_s": {
+          "median": 8.122354431654042,
+          "min": 7.893825564737873,
+          "max": 8.135026264161876
+        },
+        "ttft_ms": {
+          "median": 635.0544854067266,
+          "min": 627.436550334096,
+          "max": 665.9590848721564
+        },
+        "tpot_ms": {
+          "median": 115.10255452363737,
+          "min": 114.78793436277007,
+          "max": 118.11321539922602
+        }
+      },
+      "throughput_change_pct": 8.06367696106365
+    },
+    {
+      "concurrency": 4,
+      "base": {
+        "output_tok_s": {
+          "median": 26.781700092446936,
+          "min": 25.724895446576703,
+          "max": 27.16154552682298
+        },
+        "ttft_ms": {
+          "median": 701.2976801488549,
+          "min": 684.5903175417334,
+          "max": 717.0702849980444
+        },
+        "tpot_ms": {
+          "median": 121.41144138553904,
+          "min": 121.028197219684,
+          "max": 126.60699154782507
+        }
+      },
+      "opt": {
+        "output_tok_s": {
+          "median": 29.30287506652868,
+          "min": 27.95444480552329,
+          "max": 31.34376111960548
+        },
+        "ttft_ms": {
+          "median": 656.0608276631683,
+          "min": 645.7539822440594,
+          "max": 680.768602527678
+        },
+        "tpot_ms": {
+          "median": 114.33081739094285,
+          "min": 110.97626809385561,
+          "max": 118.14258337420011
+        }
+      },
+      "throughput_change_pct": 9.413797351844643
+    },
+    {
+      "concurrency": 16,
+      "base": {
+        "output_tok_s": {
+          "median": 102.92162480880106,
+          "min": 97.36736677938576,
+          "max": 107.96500751342586
+        },
+        "ttft_ms": {
+          "median": 718.7425107113086,
+          "min": 687.4846045393497,
+          "max": 721.942430594936
+        },
+        "tpot_ms": {
+          "median": 121.30517145851627,
+          "min": 120.08034412763895,
+          "max": 123.7254777002991
+        }
+      },
+      "opt": {
+        "output_tok_s": {
+          "median": 107.01886005302164,
+          "min": 98.90407504320935,
+          "max": 107.163812541725
+        },
+        "ttft_ms": {
+          "median": 671.2516957195476,
+          "min": 657.9617132083513,
+          "max": 1043.165583803784
+        },
+        "tpot_ms": {
+          "median": 119.27976208232668,
+          "min": 117.6198307324999,
+          "max": 128.47190738899545
+        }
+      },
+      "throughput_change_pct": 3.980927479363139
+    }
+  ],
+  "accuracy": {
+    "base": {
+      "count": 10,
+      "correct": 10,
+      "truncated": 0,
+      "unparsed": 0
+    },
+    "opt": {
+      "count": 10,
+      "correct": 10,
+      "truncated": 0,
+      "unparsed": 0
+    }
+  },
+  "kernel": [
+    {
+      "batch": 1,
+      "steps": 7,
+      "capacity": 16,
+      "draft_vocab": 32000,
+      "target_vocab": 248320,
+      "dtype": "bfloat16",
+      "round_ms": {
+        "dense": [
+          20.07149658203125,
+          20.069964599609374,
+          20.068568420410156,
+          20.067231750488283,
+          20.069537353515624
+        ],
+        "mapped": [
+          1.240141010284424,
+          1.2402449607849122,
+          1.2396499633789062,
+          1.239231014251709,
+          1.2399629592895507
+        ]
+      },
+      "median_ms": {
+        "dense": 20.069537353515624,
+        "mapped": 1.2399629592895507
+      },
+      "tokens_and_caches_bitwise_equal": true
+    },
+    {
+      "batch": 4,
+      "steps": 7,
+      "capacity": 16,
+      "draft_vocab": 32000,
+      "target_vocab": 248320,
+      "dtype": "bfloat16",
+      "round_ms": {
+        "dense": [
+          6.439093017578125,
+          6.437551116943359,
+          6.437265777587891,
+          6.437895202636719,
+          6.4369758605957035
+        ],
+        "mapped": [
+          4.579663848876953,
+          4.579916000366211,
+          4.5750579833984375,
+          4.575173187255859,
+          4.57977409362793
+        ]
+      },
+      "median_ms": {
+        "dense": 6.437551116943359,
+        "mapped": 4.579663848876953
+      },
+      "tokens_and_caches_bitwise_equal": true
+    },
+    {
+      "batch": 16,
+      "steps": 7,
+      "capacity": 16,
+      "draft_vocab": 32000,
+      "target_vocab": 248320,
+      "dtype": "bfloat16",
+      "round_ms": {
+        "dense": [
+          6.897982788085938,
+          6.898320007324219,
+          6.898445892333984,
+          6.896858215332031,
+          6.899507904052735
+        ],
+        "mapped": [
+          14.872561645507812,
+          14.872457885742188,
+          14.872438049316406,
+          14.872450256347657,
+          14.872433471679688
+        ]
+      },
+      "median_ms": {
+        "dense": 6.898320007324219,
+        "mapped": 14.872450256347657
+      },
+      "tokens_and_caches_bitwise_equal": true
+    }
+  ]
+}
