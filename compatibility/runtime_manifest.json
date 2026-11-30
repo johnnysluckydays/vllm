@@ -1,0 +1,8 @@
+{
+  "methods_ast_equal": true,
+  "sampler_byte_equal": true,
+  "source_hashes": {
+    "vllm/v1/worker/gpu/spec_decode/dspark/speculator.py": "39cb2f0218be2ae7103906675f436ff0d6e6d0a025bd87fdfa274685085011d9",
+    "vllm/v1/worker/gpu/sample/gumbel.py": "a31d00439bae222192e6354a471df459235be12c006d7285936a9e43ec29313a"
+  }
+}

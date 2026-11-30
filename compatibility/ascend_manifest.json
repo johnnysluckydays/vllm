@@ -1,0 +1,6 @@
+{
+  "ascend_commit": "3638df5174b581fd8df3818ffbb665f665092070",
+  "categorical_sampler_sha256": "bb47a7b5285fe266a3119b254ed53dd6bb0eead44e1d37f991e9b772b30ecf3a",
+  "categorical_sampler_unmodified": true,
+  "sampler_replacement_hook": false
+}

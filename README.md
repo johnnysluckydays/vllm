@@ -1,3 +1,9 @@
+# Latest compatibility follow-up
+
+The current implementation is `0ac058ab88ae25644c3884d7003e93904e21acd6`. [Unchanged Ascend compatibility validation](compatibility/README.md) records 40 successful requests without a sampler-replacement hook. The performance measurements below belong to parent `4bb20c7481`; they are retained as historical evidence, not a fresh benchmark of the follow-up.
+
+---
+
 Validation for `4bb20c7481b9faa8276c627b9b6ed81a9a346c48` (base `3acad5955faf70d2e64a0f56ca15aef685d870b2`).
 
 **No GPU results are provided.** The CUDA/ROCm/XPU suite, FP64 GPU path, GPU memory safety, and full-model GPU performance remain unvalidated.
