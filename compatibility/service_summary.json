@@ -7,9 +7,9 @@
     "unparsed": 0
   },
   "total_successful_requests": 40.0,
-  "draft_rounds": 1437.0,
-  "accepted_draft_tokens": 3783.0,
-  "mean_acceptance_length": 3.6325678496868474,
+  "draft_rounds": 1481.0,
+  "accepted_draft_tokens": 3765.0,
+  "mean_acceptance_length": 3.5422012153950035,
   "temperatures": [
     0.0,
     0.7,

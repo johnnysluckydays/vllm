@@ -2,11 +2,11 @@
   "methods_ast_equal": true,
   "sampler_byte_equal": true,
   "source_hashes": {
-    "vllm/v1/worker/gpu/spec_decode/dspark/speculator.py": "39cb2f0218be2ae7103906675f436ff0d6e6d0a025bd87fdfa274685085011d9",
+    "vllm/v1/worker/gpu/spec_decode/dspark/speculator.py": "8ed51a5299c95c9c330105929eca6937e26a0b6eb35cbb8b1ca828a7e08519b2",
     "vllm/v1/worker/gpu/sample/gumbel.py": "a31d00439bae222192e6354a471df459235be12c006d7285936a9e43ec29313a"
   },
-  "head": "0ac058ab88ae25644c3884d7003e93904e21acd6",
-  "parent": "4bb20c7481b9faa8276c627b9b6ed81a9a346c48",
+  "head": "3c7aeae875c2143babebe86e1c2734aa5842ce56",
+  "parent": "0ac058ab88ae25644c3884d7003e93904e21acd6",
   "service": {
     "http_requests": 30,
     "gsm8k": {
@@ -16,9 +16,9 @@
       "unparsed": 0
     },
     "total_successful_requests": 40.0,
-    "draft_rounds": 1437.0,
-    "accepted_draft_tokens": 3783.0,
-    "mean_acceptance_length": 3.6325678496868474,
+    "draft_rounds": 1481.0,
+    "accepted_draft_tokens": 3765.0,
+    "mean_acceptance_length": 3.5422012153950035,
     "temperatures": [
       0.0,
       0.7,
@@ -33,5 +33,12 @@
     "sampler_unmodified": true,
     "sampler_replacement_hook": false,
     "graph_mode": "FULL_DECODE_ONLY"
+  },
+  "capability_results": {
+    "native_keyword_only": true,
+    "unchanged_ascend": false,
+    "legacy_kwargs": false,
+    "legacy_with_wraps": false,
+    "opaque_torch_builtin": false
   }
 }

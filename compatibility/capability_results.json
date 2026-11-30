@@ -1,0 +1,7 @@
+{
+  "native_keyword_only": true,
+  "unchanged_ascend": false,
+  "legacy_kwargs": false,
+  "legacy_with_wraps": false,
+  "opaque_torch_builtin": false
+}

@@ -18,16 +18,16 @@ python_gc_collections_total{generation="2"} 11.0
 python_info{implementation="CPython",major="3",minor="12",patchlevel="13",version="3.12.13"} 1.0
 # HELP process_virtual_memory_bytes Virtual memory size in bytes.
 # TYPE process_virtual_memory_bytes gauge
-process_virtual_memory_bytes 9.92055185408e+12
+process_virtual_memory_bytes 9.92057448448e+12
 # HELP process_resident_memory_bytes Resident memory size in bytes.
 # TYPE process_resident_memory_bytes gauge
-process_resident_memory_bytes 4.232167424e+09
+process_resident_memory_bytes 4.26180608e+09
 # HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
 # TYPE process_start_time_seconds gauge
-process_start_time_seconds 1.79602837613e+09
+process_start_time_seconds 1.79602905738e+09
 # HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
 # TYPE process_cpu_seconds_total counter
-process_cpu_seconds_total 95.67
+process_cpu_seconds_total 92.49
 # HELP process_open_fds Number of open file descriptors.
 # TYPE process_open_fds gauge
 process_open_fds 53.0
@@ -39,19 +39,19 @@ process_max_fds 1.048576e+06
 vllm:spec_decode_num_drafts_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:spec_decode_num_drafts_created Number of spec decoding drafts.
 # TYPE vllm:spec_decode_num_drafts_created gauge
-vllm:spec_decode_num_drafts_created{engine="0",model_name="qwen3.6"} 1.7960286339961014e+09
+vllm:spec_decode_num_drafts_created{engine="0",model_name="qwen3.6"} 1.7960293154986858e+09
 # HELP vllm:spec_decode_num_draft_tokens_total Number of draft tokens.
 # TYPE vllm:spec_decode_num_draft_tokens_total counter
 vllm:spec_decode_num_draft_tokens_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:spec_decode_num_draft_tokens_created Number of draft tokens.
 # TYPE vllm:spec_decode_num_draft_tokens_created gauge
-vllm:spec_decode_num_draft_tokens_created{engine="0",model_name="qwen3.6"} 1.7960286339961576e+09
+vllm:spec_decode_num_draft_tokens_created{engine="0",model_name="qwen3.6"} 1.7960293154987516e+09
 # HELP vllm:spec_decode_num_accepted_tokens_total Number of accepted tokens.
 # TYPE vllm:spec_decode_num_accepted_tokens_total counter
 vllm:spec_decode_num_accepted_tokens_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:spec_decode_num_accepted_tokens_created Number of accepted tokens.
 # TYPE vllm:spec_decode_num_accepted_tokens_created gauge
-vllm:spec_decode_num_accepted_tokens_created{engine="0",model_name="qwen3.6"} 1.796028633996195e+09
+vllm:spec_decode_num_accepted_tokens_created{engine="0",model_name="qwen3.6"} 1.7960293154987915e+09
 # HELP vllm:spec_decode_num_accepted_tokens_per_pos_total Accepted tokens per draft position.
 # TYPE vllm:spec_decode_num_accepted_tokens_per_pos_total counter
 vllm:spec_decode_num_accepted_tokens_per_pos_total{engine="0",model_name="qwen3.6",position="0"} 0.0
@@ -63,31 +63,31 @@ vllm:spec_decode_num_accepted_tokens_per_pos_total{engine="0",model_name="qwen3.
 vllm:spec_decode_num_accepted_tokens_per_pos_total{engine="0",model_name="qwen3.6",position="6"} 0.0
 # HELP vllm:spec_decode_num_accepted_tokens_per_pos_created Accepted tokens per draft position.
 # TYPE vllm:spec_decode_num_accepted_tokens_per_pos_created gauge
-vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="0"} 1.796028633996244e+09
-vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="1"} 1.7960286339962606e+09
-vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="2"} 1.7960286339962754e+09
-vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="3"} 1.7960286339962904e+09
-vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="4"} 1.796028633996305e+09
-vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="5"} 1.796028633996318e+09
-vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="6"} 1.796028633996332e+09
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="0"} 1.796029315498838e+09
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="1"} 1.7960293154988544e+09
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="2"} 1.7960293154988692e+09
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="3"} 1.7960293154988835e+09
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="4"} 1.796029315498898e+09
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="5"} 1.7960293154989126e+09
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="qwen3.6",position="6"} 1.796029315498926e+09
 # HELP vllm:estimated_flops_per_gpu_total Estimated number of floating point operations per GPU (for Model Flops Utilization calculations).
 # TYPE vllm:estimated_flops_per_gpu_total counter
 vllm:estimated_flops_per_gpu_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:estimated_flops_per_gpu_created Estimated number of floating point operations per GPU (for Model Flops Utilization calculations).
 # TYPE vllm:estimated_flops_per_gpu_created gauge
-vllm:estimated_flops_per_gpu_created{engine="0",model_name="qwen3.6"} 1.7960286339963894e+09
+vllm:estimated_flops_per_gpu_created{engine="0",model_name="qwen3.6"} 1.7960293154989746e+09
 # HELP vllm:estimated_read_bytes_per_gpu_total Estimated number of bytes read from memory per GPU (for Model Flops Utilization calculations).
 # TYPE vllm:estimated_read_bytes_per_gpu_total counter
 vllm:estimated_read_bytes_per_gpu_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:estimated_read_bytes_per_gpu_created Estimated number of bytes read from memory per GPU (for Model Flops Utilization calculations).
 # TYPE vllm:estimated_read_bytes_per_gpu_created gauge
-vllm:estimated_read_bytes_per_gpu_created{engine="0",model_name="qwen3.6"} 1.7960286339964235e+09
+vllm:estimated_read_bytes_per_gpu_created{engine="0",model_name="qwen3.6"} 1.7960293154990082e+09
 # HELP vllm:estimated_write_bytes_per_gpu_total Estimated number of bytes written to memory per GPU (for Model Flops Utilization calculations).
 # TYPE vllm:estimated_write_bytes_per_gpu_total counter
 vllm:estimated_write_bytes_per_gpu_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:estimated_write_bytes_per_gpu_created Estimated number of bytes written to memory per GPU (for Model Flops Utilization calculations).
 # TYPE vllm:estimated_write_bytes_per_gpu_created gauge
-vllm:estimated_write_bytes_per_gpu_created{engine="0",model_name="qwen3.6"} 1.7960286339964557e+09
+vllm:estimated_write_bytes_per_gpu_created{engine="0",model_name="qwen3.6"} 1.7960293154990413e+09
 # HELP vllm:num_requests_running Number of requests in model execution batches.
 # TYPE vllm:num_requests_running gauge
 vllm:num_requests_running{engine="0",model_name="qwen3.6"} 0.0
@@ -111,49 +111,49 @@ vllm:kv_cache_usage_perc{engine="0",model_name="qwen3.6"} 0.0
 vllm:prefix_cache_queries_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:prefix_cache_queries_created Prefix cache queries, in terms of number of queried tokens.
 # TYPE vllm:prefix_cache_queries_created gauge
-vllm:prefix_cache_queries_created{engine="0",model_name="qwen3.6"} 1.7960286339968476e+09
+vllm:prefix_cache_queries_created{engine="0",model_name="qwen3.6"} 1.796029315499416e+09
 # HELP vllm:prefix_cache_hits_total Prefix cache hits, in terms of number of cached tokens.
 # TYPE vllm:prefix_cache_hits_total counter
 vllm:prefix_cache_hits_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:prefix_cache_hits_created Prefix cache hits, in terms of number of cached tokens.
 # TYPE vllm:prefix_cache_hits_created gauge
-vllm:prefix_cache_hits_created{engine="0",model_name="qwen3.6"} 1.7960286339968846e+09
+vllm:prefix_cache_hits_created{engine="0",model_name="qwen3.6"} 1.7960293154994507e+09
 # HELP vllm:external_prefix_cache_queries_total External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.
 # TYPE vllm:external_prefix_cache_queries_total counter
 vllm:external_prefix_cache_queries_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:external_prefix_cache_queries_created External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.
 # TYPE vllm:external_prefix_cache_queries_created gauge
-vllm:external_prefix_cache_queries_created{engine="0",model_name="qwen3.6"} 1.7960286339969192e+09
+vllm:external_prefix_cache_queries_created{engine="0",model_name="qwen3.6"} 1.796029315499483e+09
 # HELP vllm:external_prefix_cache_hits_total External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.
 # TYPE vllm:external_prefix_cache_hits_total counter
 vllm:external_prefix_cache_hits_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:external_prefix_cache_hits_created External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.
 # TYPE vllm:external_prefix_cache_hits_created gauge
-vllm:external_prefix_cache_hits_created{engine="0",model_name="qwen3.6"} 1.796028633996952e+09
+vllm:external_prefix_cache_hits_created{engine="0",model_name="qwen3.6"} 1.7960293154995155e+09
 # HELP vllm:mm_cache_queries_total Multi-modal cache queries, in terms of number of queried items.
 # TYPE vllm:mm_cache_queries_total counter
 vllm:mm_cache_queries_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:mm_cache_queries_created Multi-modal cache queries, in terms of number of queried items.
 # TYPE vllm:mm_cache_queries_created gauge
-vllm:mm_cache_queries_created{engine="0",model_name="qwen3.6"} 1.7960286339969845e+09
+vllm:mm_cache_queries_created{engine="0",model_name="qwen3.6"} 1.7960293154995463e+09
 # HELP vllm:mm_cache_hits_total Multi-modal cache hits, in terms of number of cached items.
 # TYPE vllm:mm_cache_hits_total counter
 vllm:mm_cache_hits_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:mm_cache_hits_created Multi-modal cache hits, in terms of number of cached items.
 # TYPE vllm:mm_cache_hits_created gauge
-vllm:mm_cache_hits_created{engine="0",model_name="qwen3.6"} 1.7960286339970171e+09
+vllm:mm_cache_hits_created{engine="0",model_name="qwen3.6"} 1.7960293154995773e+09
 # HELP vllm:num_preemptions_total Cumulative number of preemption from the engine.
 # TYPE vllm:num_preemptions_total counter
 vllm:num_preemptions_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:num_preemptions_created Cumulative number of preemption from the engine.
 # TYPE vllm:num_preemptions_created gauge
-vllm:num_preemptions_created{engine="0",model_name="qwen3.6"} 1.7960286339970512e+09
+vllm:num_preemptions_created{engine="0",model_name="qwen3.6"} 1.7960293154996085e+09
 # HELP vllm:prompt_tokens_total Number of prefill tokens processed.
 # TYPE vllm:prompt_tokens_total counter
 vllm:prompt_tokens_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:prompt_tokens_created Number of prefill tokens processed.
 # TYPE vllm:prompt_tokens_created gauge
-vllm:prompt_tokens_created{engine="0",model_name="qwen3.6"} 1.7960286339970832e+09
+vllm:prompt_tokens_created{engine="0",model_name="qwen3.6"} 1.7960293154996397e+09
 # HELP vllm:prompt_tokens_by_source_total Number of prompt tokens by source.
 # TYPE vllm:prompt_tokens_by_source_total counter
 vllm:prompt_tokens_by_source_total{engine="0",model_name="qwen3.6",source="local_compute"} 0.0
@@ -161,15 +161,15 @@ vllm:prompt_tokens_by_source_total{engine="0",model_name="qwen3.6",source="local
 vllm:prompt_tokens_by_source_total{engine="0",model_name="qwen3.6",source="external_kv_transfer"} 0.0
 # HELP vllm:prompt_tokens_by_source_created Number of prompt tokens by source.
 # TYPE vllm:prompt_tokens_by_source_created gauge
-vllm:prompt_tokens_by_source_created{engine="0",model_name="qwen3.6",source="local_compute"} 1.7960286339971209e+09
-vllm:prompt_tokens_by_source_created{engine="0",model_name="qwen3.6",source="local_cache_hit"} 1.7960286339971366e+09
-vllm:prompt_tokens_by_source_created{engine="0",model_name="qwen3.6",source="external_kv_transfer"} 1.7960286339971504e+09
+vllm:prompt_tokens_by_source_created{engine="0",model_name="qwen3.6",source="local_compute"} 1.7960293154996767e+09
+vllm:prompt_tokens_by_source_created{engine="0",model_name="qwen3.6",source="local_cache_hit"} 1.7960293154996924e+09
+vllm:prompt_tokens_by_source_created{engine="0",model_name="qwen3.6",source="external_kv_transfer"} 1.7960293154997072e+09
 # HELP vllm:prompt_tokens_cached_total Number of cached prompt tokens (local + external).
 # TYPE vllm:prompt_tokens_cached_total counter
 vllm:prompt_tokens_cached_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:prompt_tokens_cached_created Number of cached prompt tokens (local + external).
 # TYPE vllm:prompt_tokens_cached_created gauge
-vllm:prompt_tokens_cached_created{engine="0",model_name="qwen3.6"} 1.7960286339971805e+09
+vllm:prompt_tokens_cached_created{engine="0",model_name="qwen3.6"} 1.7960293154997373e+09
 # HELP vllm:prompt_tokens_cached_by_source_total Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits.
 # TYPE vllm:prompt_tokens_cached_by_source_total counter
 vllm:prompt_tokens_cached_by_source_total{engine="0",model_name="qwen3.6",source="device"} 0.0
@@ -179,17 +179,17 @@ vllm:prompt_tokens_cached_by_source_total{engine="0",model_name="qwen3.6",source
 vllm:prompt_tokens_cached_by_source_total{engine="0",model_name="qwen3.6",source="external_unspecified"} 0.0
 # HELP vllm:prompt_tokens_cached_by_source_created Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits.
 # TYPE vllm:prompt_tokens_cached_by_source_created gauge
-vllm:prompt_tokens_cached_by_source_created{engine="0",model_name="qwen3.6",source="device"} 1.7960286339972239e+09
-vllm:prompt_tokens_cached_by_source_created{engine="0",model_name="qwen3.6",source="host"} 1.796028633997242e+09
-vllm:prompt_tokens_cached_by_source_created{engine="0",model_name="qwen3.6",source="p2p"} 1.7960286339972572e+09
-vllm:prompt_tokens_cached_by_source_created{engine="0",model_name="qwen3.6",source="disk"} 1.7960286339972718e+09
-vllm:prompt_tokens_cached_by_source_created{engine="0",model_name="qwen3.6",source="external_unspecified"} 1.7960286339972863e+09
+vllm:prompt_tokens_cached_by_source_created{engine="0",model_name="qwen3.6",source="device"} 1.7960293154997818e+09
+vllm:prompt_tokens_cached_by_source_created{engine="0",model_name="qwen3.6",source="host"} 1.796029315499799e+09
+vllm:prompt_tokens_cached_by_source_created{engine="0",model_name="qwen3.6",source="p2p"} 1.7960293154998145e+09
+vllm:prompt_tokens_cached_by_source_created{engine="0",model_name="qwen3.6",source="disk"} 1.7960293154998295e+09
+vllm:prompt_tokens_cached_by_source_created{engine="0",model_name="qwen3.6",source="external_unspecified"} 1.7960293154998438e+09
 # HELP vllm:generation_tokens_total Number of generation tokens processed.
 # TYPE vllm:generation_tokens_total counter
 vllm:generation_tokens_total{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:generation_tokens_created Number of generation tokens processed.
 # TYPE vllm:generation_tokens_created gauge
-vllm:generation_tokens_created{engine="0",model_name="qwen3.6"} 1.7960286339973176e+09
+vllm:generation_tokens_created{engine="0",model_name="qwen3.6"} 1.7960293154998748e+09
 # HELP vllm:request_success_total Count of successfully processed requests.
 # TYPE vllm:request_success_total counter
 vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3.6"} 0.0
@@ -199,19 +199,19 @@ vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3.
 vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3.6"} 0.0
 # HELP vllm:request_success_created Count of successfully processed requests.
 # TYPE vllm:request_success_created gauge
-vllm:request_success_created{engine="0",finished_reason="stop",model_name="qwen3.6"} 1.79602863399736e+09
-vllm:request_success_created{engine="0",finished_reason="length",model_name="qwen3.6"} 1.7960286339973774e+09
-vllm:request_success_created{engine="0",finished_reason="abort",model_name="qwen3.6"} 1.796028633997393e+09
-vllm:request_success_created{engine="0",finished_reason="error",model_name="qwen3.6"} 1.7960286339974074e+09
-vllm:request_success_created{engine="0",finished_reason="repetition",model_name="qwen3.6"} 1.7960286339974215e+09
+vllm:request_success_created{engine="0",finished_reason="stop",model_name="qwen3.6"} 1.796029315499916e+09
+vllm:request_success_created{engine="0",finished_reason="length",model_name="qwen3.6"} 1.7960293154999328e+09
+vllm:request_success_created{engine="0",finished_reason="abort",model_name="qwen3.6"} 1.7960293154999478e+09
+vllm:request_success_created{engine="0",finished_reason="error",model_name="qwen3.6"} 1.796029315499962e+09
+vllm:request_success_created{engine="0",finished_reason="repetition",model_name="qwen3.6"} 1.7960293154999778e+09
 # HELP vllm:admission_rejections_total Number of admission attempts rejected by a queue limit, by reason.
 # TYPE vllm:admission_rejections_total counter
 vllm:admission_rejections_total{model_name="qwen3.6",reason="max_num_queued_reqs"} 0.0
 vllm:admission_rejections_total{model_name="qwen3.6",reason="max_num_queued_tokens"} 0.0
 # HELP vllm:admission_rejections_created Number of admission attempts rejected by a queue limit, by reason.
 # TYPE vllm:admission_rejections_created gauge
-vllm:admission_rejections_created{model_name="qwen3.6",reason="max_num_queued_reqs"} 1.7960286339974897e+09
-vllm:admission_rejections_created{model_name="qwen3.6",reason="max_num_queued_tokens"} 1.7960286339975052e+09
+vllm:admission_rejections_created{model_name="qwen3.6",reason="max_num_queued_reqs"} 1.7960293155000343e+09
+vllm:admission_rejections_created{model_name="qwen3.6",reason="max_num_queued_tokens"} 1.7960293155000494e+09
 # HELP vllm:request_prompt_tokens Number of prefill tokens processed.
 # TYPE vllm:request_prompt_tokens histogram
 vllm:request_prompt_tokens_bucket{engine="0",le="1.0",model_name="qwen3.6"} 0.0
@@ -231,7 +231,7 @@ vllm:request_prompt_tokens_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:request_prompt_tokens_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_prompt_tokens_created Number of prefill tokens processed.
 # TYPE vllm:request_prompt_tokens_created gauge
-vllm:request_prompt_tokens_created{engine="0",model_name="qwen3.6"} 1.7960286339975793e+09
+vllm:request_prompt_tokens_created{engine="0",model_name="qwen3.6"} 1.7960293155001154e+09
 # HELP vllm:request_generation_tokens Number of generation tokens processed.
 # TYPE vllm:request_generation_tokens histogram
 vllm:request_generation_tokens_bucket{engine="0",le="1.0",model_name="qwen3.6"} 0.0
@@ -251,7 +251,7 @@ vllm:request_generation_tokens_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:request_generation_tokens_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_generation_tokens_created Number of generation tokens processed.
 # TYPE vllm:request_generation_tokens_created gauge
-vllm:request_generation_tokens_created{engine="0",model_name="qwen3.6"} 1.7960286339976943e+09
+vllm:request_generation_tokens_created{engine="0",model_name="qwen3.6"} 1.7960293155002196e+09
 # HELP vllm:iteration_tokens_total Histogram of number of tokens per engine_step.
 # TYPE vllm:iteration_tokens_total histogram
 vllm:iteration_tokens_total_bucket{engine="0",le="1.0",model_name="qwen3.6"} 0.0
@@ -272,7 +272,7 @@ vllm:iteration_tokens_total_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:iteration_tokens_total_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:iteration_tokens_total_created Histogram of number of tokens per engine_step.
 # TYPE vllm:iteration_tokens_total_created gauge
-vllm:iteration_tokens_total_created{engine="0",model_name="qwen3.6"} 1.796028633997781e+09
+vllm:iteration_tokens_total_created{engine="0",model_name="qwen3.6"} 1.7960293155003023e+09
 # HELP vllm:request_max_num_generation_tokens Histogram of maximum number of requested generation tokens.
 # TYPE vllm:request_max_num_generation_tokens histogram
 vllm:request_max_num_generation_tokens_bucket{engine="0",le="1.0",model_name="qwen3.6"} 0.0
@@ -292,7 +292,7 @@ vllm:request_max_num_generation_tokens_count{engine="0",model_name="qwen3.6"} 0.
 vllm:request_max_num_generation_tokens_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_max_num_generation_tokens_created Histogram of maximum number of requested generation tokens.
 # TYPE vllm:request_max_num_generation_tokens_created gauge
-vllm:request_max_num_generation_tokens_created{engine="0",model_name="qwen3.6"} 1.796028633997867e+09
+vllm:request_max_num_generation_tokens_created{engine="0",model_name="qwen3.6"} 1.796029315500384e+09
 # HELP vllm:request_params_n Histogram of the n request parameter.
 # TYPE vllm:request_params_n histogram
 vllm:request_params_n_bucket{engine="0",le="1.0",model_name="qwen3.6"} 0.0
@@ -305,7 +305,7 @@ vllm:request_params_n_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:request_params_n_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_params_n_created Histogram of the n request parameter.
 # TYPE vllm:request_params_n_created gauge
-vllm:request_params_n_created{engine="0",model_name="qwen3.6"} 1.796028633997949e+09
+vllm:request_params_n_created{engine="0",model_name="qwen3.6"} 1.7960293155004604e+09
 # HELP vllm:request_params_max_tokens Histogram of the max_tokens request parameter.
 # TYPE vllm:request_params_max_tokens histogram
 vllm:request_params_max_tokens_bucket{engine="0",le="1.0",model_name="qwen3.6"} 0.0
@@ -325,7 +325,7 @@ vllm:request_params_max_tokens_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:request_params_max_tokens_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_params_max_tokens_created Histogram of the max_tokens request parameter.
 # TYPE vllm:request_params_max_tokens_created gauge
-vllm:request_params_max_tokens_created{engine="0",model_name="qwen3.6"} 1.7960286339980135e+09
+vllm:request_params_max_tokens_created{engine="0",model_name="qwen3.6"} 1.7960293155005205e+09
 # HELP vllm:time_to_first_token_seconds Histogram of time to first token in seconds.
 # TYPE vllm:time_to_first_token_seconds histogram
 vllm:time_to_first_token_seconds_bucket{engine="0",le="0.001",model_name="qwen3.6"} 0.0
@@ -355,7 +355,7 @@ vllm:time_to_first_token_seconds_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:time_to_first_token_seconds_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:time_to_first_token_seconds_created Histogram of time to first token in seconds.
 # TYPE vllm:time_to_first_token_seconds_created gauge
-vllm:time_to_first_token_seconds_created{engine="0",model_name="qwen3.6"} 1.7960286339980953e+09
+vllm:time_to_first_token_seconds_created{engine="0",model_name="qwen3.6"} 1.7960293155005984e+09
 # HELP vllm:inter_token_latency_seconds Histogram of inter-token latency in seconds.
 # TYPE vllm:inter_token_latency_seconds histogram
 vllm:inter_token_latency_seconds_bucket{engine="0",le="0.01",model_name="qwen3.6"} 0.0
@@ -382,7 +382,7 @@ vllm:inter_token_latency_seconds_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:inter_token_latency_seconds_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:inter_token_latency_seconds_created Histogram of inter-token latency in seconds.
 # TYPE vllm:inter_token_latency_seconds_created gauge
-vllm:inter_token_latency_seconds_created{engine="0",model_name="qwen3.6"} 1.7960286339982183e+09
+vllm:inter_token_latency_seconds_created{engine="0",model_name="qwen3.6"} 1.796029315500709e+09
 # HELP vllm:request_time_per_output_token_seconds Histogram of time_per_output_token_seconds per request.
 # TYPE vllm:request_time_per_output_token_seconds histogram
 vllm:request_time_per_output_token_seconds_bucket{engine="0",le="0.01",model_name="qwen3.6"} 0.0
@@ -409,7 +409,7 @@ vllm:request_time_per_output_token_seconds_count{engine="0",model_name="qwen3.6"
 vllm:request_time_per_output_token_seconds_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_time_per_output_token_seconds_created Histogram of time_per_output_token_seconds per request.
 # TYPE vllm:request_time_per_output_token_seconds_created gauge
-vllm:request_time_per_output_token_seconds_created{engine="0",model_name="qwen3.6"} 1.796028633998322e+09
+vllm:request_time_per_output_token_seconds_created{engine="0",model_name="qwen3.6"} 1.796029315500806e+09
 # HELP vllm:e2e_request_latency_seconds Histogram of e2e request latency in seconds.
 # TYPE vllm:e2e_request_latency_seconds histogram
 vllm:e2e_request_latency_seconds_bucket{engine="0",le="0.3",model_name="qwen3.6"} 0.0
@@ -438,7 +438,7 @@ vllm:e2e_request_latency_seconds_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:e2e_request_latency_seconds_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:e2e_request_latency_seconds_created Histogram of e2e request latency in seconds.
 # TYPE vllm:e2e_request_latency_seconds_created gauge
-vllm:e2e_request_latency_seconds_created{engine="0",model_name="qwen3.6"} 1.7960286339984293e+09
+vllm:e2e_request_latency_seconds_created{engine="0",model_name="qwen3.6"} 1.7960293155009074e+09
 # HELP vllm:request_queue_time_seconds Histogram of time spent in WAITING phase for request.
 # TYPE vllm:request_queue_time_seconds histogram
 vllm:request_queue_time_seconds_bucket{engine="0",le="0.3",model_name="qwen3.6"} 0.0
@@ -467,7 +467,7 @@ vllm:request_queue_time_seconds_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:request_queue_time_seconds_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_queue_time_seconds_created Histogram of time spent in WAITING phase for request.
 # TYPE vllm:request_queue_time_seconds_created gauge
-vllm:request_queue_time_seconds_created{engine="0",model_name="qwen3.6"} 1.7960286344819162e+09
+vllm:request_queue_time_seconds_created{engine="0",model_name="qwen3.6"} 1.796029315915984e+09
 # HELP vllm:request_inference_time_seconds Histogram of time spent in RUNNING phase for request.
 # TYPE vllm:request_inference_time_seconds histogram
 vllm:request_inference_time_seconds_bucket{engine="0",le="0.3",model_name="qwen3.6"} 0.0
@@ -496,7 +496,7 @@ vllm:request_inference_time_seconds_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:request_inference_time_seconds_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_inference_time_seconds_created Histogram of time spent in RUNNING phase for request.
 # TYPE vllm:request_inference_time_seconds_created gauge
-vllm:request_inference_time_seconds_created{engine="0",model_name="qwen3.6"} 1.7960286344820514e+09
+vllm:request_inference_time_seconds_created{engine="0",model_name="qwen3.6"} 1.7960293159161074e+09
 # HELP vllm:request_prefill_time_seconds Histogram of time spent in PREFILL phase for request.
 # TYPE vllm:request_prefill_time_seconds histogram
 vllm:request_prefill_time_seconds_bucket{engine="0",le="0.3",model_name="qwen3.6"} 0.0
@@ -525,7 +525,7 @@ vllm:request_prefill_time_seconds_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:request_prefill_time_seconds_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_prefill_time_seconds_created Histogram of time spent in PREFILL phase for request.
 # TYPE vllm:request_prefill_time_seconds_created gauge
-vllm:request_prefill_time_seconds_created{engine="0",model_name="qwen3.6"} 1.7960286344821713e+09
+vllm:request_prefill_time_seconds_created{engine="0",model_name="qwen3.6"} 1.7960293159162211e+09
 # HELP vllm:request_decode_time_seconds Histogram of time spent in DECODE phase for request.
 # TYPE vllm:request_decode_time_seconds histogram
 vllm:request_decode_time_seconds_bucket{engine="0",le="0.3",model_name="qwen3.6"} 0.0
@@ -554,7 +554,7 @@ vllm:request_decode_time_seconds_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:request_decode_time_seconds_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_decode_time_seconds_created Histogram of time spent in DECODE phase for request.
 # TYPE vllm:request_decode_time_seconds_created gauge
-vllm:request_decode_time_seconds_created{engine="0",model_name="qwen3.6"} 1.7960286344822905e+09
+vllm:request_decode_time_seconds_created{engine="0",model_name="qwen3.6"} 1.7960293159163373e+09
 # HELP vllm:request_num_preemptions Histogram of the number of times a request was preempted.
 # TYPE vllm:request_num_preemptions histogram
 vllm:request_num_preemptions_bucket{engine="0",le="1.0",model_name="qwen3.6"} 0.0
@@ -569,7 +569,7 @@ vllm:request_num_preemptions_count{engine="0",model_name="qwen3.6"} 0.0
 vllm:request_num_preemptions_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_num_preemptions_created Histogram of the number of times a request was preempted.
 # TYPE vllm:request_num_preemptions_created gauge
-vllm:request_num_preemptions_created{engine="0",model_name="qwen3.6"} 1.7960286344824073e+09
+vllm:request_num_preemptions_created{engine="0",model_name="qwen3.6"} 1.7960293159164472e+09
 # HELP vllm:request_prefill_kv_computed_tokens Histogram of new KV tokens computed during prefill (excluding cached tokens).
 # TYPE vllm:request_prefill_kv_computed_tokens histogram
 vllm:request_prefill_kv_computed_tokens_bucket{engine="0",le="1.0",model_name="qwen3.6"} 0.0
@@ -589,7 +589,7 @@ vllm:request_prefill_kv_computed_tokens_count{engine="0",model_name="qwen3.6"} 0
 vllm:request_prefill_kv_computed_tokens_sum{engine="0",model_name="qwen3.6"} 0.0
 # HELP vllm:request_prefill_kv_computed_tokens_created Histogram of new KV tokens computed during prefill (excluding cached tokens).
 # TYPE vllm:request_prefill_kv_computed_tokens_created gauge
-vllm:request_prefill_kv_computed_tokens_created{engine="0",model_name="qwen3.6"} 1.7960286344824843e+09
+vllm:request_prefill_kv_computed_tokens_created{engine="0",model_name="qwen3.6"} 1.796029315916521e+09
 # HELP vllm:cache_config_info Information of the LLMEngine CacheConfig
 # TYPE vllm:cache_config_info gauge
 vllm:cache_config_info{_block_size_resolved="True",_extensible_kv_cache_resolved="True",block_size="1152",cache_dtype="auto",cache_hit_alignment_tokens="None",effective_attention_block_size="1152",enable_extensible_kv_cache="False",enable_mamba_shared_prefix_checkpoint="False",enable_prefix_caching="True",engine="0",gpu_memory_utilization="0.85",hash_block_size="None",is_attention_free="False",kv_cache_dtype_skip_layers="[]",kv_cache_layout="None",kv_cache_max_concurrency="35.96103896103896",kv_cache_memory_bytes="None",kv_cache_size_tokens="294592",kv_offloading_backend="native",kv_offloading_size="None",kv_sharing_fast_prefill="False",mamba_block_size="64",mamba_cache_dtype="auto",mamba_cache_mode="align",mamba_page_size_padded="None",mamba_ssm_cache_dtype="float32",num_cpu_blocks="None",num_gpu_blocks="2769",num_gpu_blocks_override="None",prefix_cache_retention_interval="0",prefix_caching_hash_algo="sha256",prefix_match_unit="None",replayssm_buffer_len="16",simple_cpu_offload_num_blocks="None",skip_page_size_padded="None",sliding_window="None",swa_bounded_replay="True",use_kda_recoverssm="False",use_replayssm="False",user_specified_block_size="False"} 1.0
@@ -627,6 +627,6 @@ http_request_duration_highr_seconds_count 0.0
 http_request_duration_highr_seconds_sum 0.0
 # HELP http_request_duration_highr_seconds_created Latency with many buckets but no API specific labels. Made for more accurate percentile calculations. 
 # TYPE http_request_duration_highr_seconds_created gauge
-http_request_duration_highr_seconds_created 1.796028634897984e+09
+http_request_duration_highr_seconds_created 1.7960293163338227e+09
 # HELP http_request_duration_seconds Latency with only few buckets by handler. Made to be only used if aggregation by handler is important. 
 # TYPE http_request_duration_seconds histogram

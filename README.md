@@ -1,6 +1,6 @@
 # Latest compatibility follow-up
 
-The current implementation is `0ac058ab88ae25644c3884d7003e93904e21acd6`. [Unchanged Ascend compatibility validation](compatibility/README.md) records 40 successful requests without a sampler-replacement hook. The performance measurements below belong to parent `4bb20c7481`; they are retained as historical evidence, not a fresh benchmark of the follow-up.
+The current implementation is `3c7aeae875c2143babebe86e1c2734aa5842ce56`. [Unchanged Ascend compatibility validation](compatibility/README.md) records 40 successful requests without a sampler-replacement hook. The performance measurements below belong to parent `4bb20c7481`; they are retained as historical evidence, not a fresh benchmark of the follow-up.
 
 ---
 

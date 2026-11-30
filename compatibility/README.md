@@ -1,10 +1,10 @@
 # Legacy sampler compatibility follow-up
 
-Implementation: `0ac058ab88ae25644c3884d7003e93904e21acd6`, following `4bb20c7481b9faa8276c627b9b6ed81a9a346c48`.
+Implementation: `3c7aeae875c2143babebe86e1c2734aa5842ce56`, following the initial compatibility fix `0ac058ab88ae25644c3884d7003e93904e21acd6`.
 
 ## Compatibility contract
 
-An unchanged downstream sampler must continue to work. DSpark checks the active sampler at model load with the existing `supports_kw` helper. Only a sampler explicitly declaring the keyword-only `vocab_mapping` argument enables reduced-vocabulary sampling. A missing argument, a `**kwargs`-only replacement, or an uninspectable signature keeps the original full-vocabulary scratch path. Watermarking also keeps that path.
+An unchanged downstream sampler must continue to work. DSpark inspects the active sampler once at model load with `inspect.signature(..., follow_wrapped=False)`, so `functools.wraps` cannot falsely advertise support inherited from a newer upstream function. Only a sampler explicitly declaring the keyword-only `vocab_mapping` argument enables reduced-vocabulary sampling. A missing argument, a `**kwargs`-only replacement, or an uninspectable signature keeps the original full-vocabulary scratch path. Watermarking also keeps that path.
 
 When no mapping is used, DSpark omits the new keyword entirely, including `vocab_mapping=None`. Dense fallback retains the original cache allocation fill and addressing. No downstream change is needed for correctness; a future adapter can explicitly implement the new contract to receive the optimization.
 
@@ -29,8 +29,8 @@ HTTP completions passed: 1 2
 HTTP completions passed: 4 8
 HTTP completions passed: 16 20
 GSM8K: {"count": 10, "correct": 10, "truncated": 0, "unparsed": 0}
-Compatibility passed: 40 successful requests, 1437 draft rounds,
-3783 accepted draft tokens, mean acceptance length 3.6325678496868474
+Compatibility passed: 40 successful requests, 1481 draft rounds,
+3765 accepted draft tokens, mean acceptance length 3.5422012153950035
 ```
 
 The 30 fixed-output requests cover temperatures 0, 0.7, 1 and 1.5, concurrency 1/4/16, and request-slot reuse. Each requested and returned 64 output tokens. The separate GSM8K sanity check uses the first 10 test questions, temperature 0.7, seeds 2026+i, concurrency 4, max_tokens=1024 and thinking disabled. It is a finite sanity check, not full accuracy qualification. The acceptance statistic covers mixed workloads and is not a comparison against the earlier serving benchmark.
@@ -43,7 +43,7 @@ Native kernel/cache regressions on the same final source:
 
 The eight deselected combinations require FP64 sampling, unsupported by this NPU's `tl.log(float64)` even on the unmodified baseline. No GPU results are provided. The 16 applicable pre-commit checks passed, including mypy and test tethering.
 
-The existing GPU DSpark model correctness suite now has an additional `qwen3.6-legacy-sampler` case. It uses real weights and the existing accuracy/acceptance thresholds, substitutes an adapter without the new argument, and asserts full target-vocabulary inputs and the absence of the new keyword. In-process eager execution ensures the adapter is actually exercised during generation. **That GPU E2E case has not been run here.**
+The existing GPU DSpark model correctness suite now has an additional `qwen3.6-legacy-sampler` case. It uses real weights and the existing accuracy/acceptance thresholds, substitutes an adapter without the new argument (decorated with `wraps` to expose the newer signature), and asserts full target-vocabulary inputs and the absence of the new keyword. In-process eager execution ensures the adapter is actually exercised during generation. **That GPU E2E case has not been run here.**
 
 ## Reproduction
 
@@ -63,6 +63,8 @@ TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH=<compatible-vllm-source> \
   -k legacy -v
 ```
 
-The source was validated in the working tree subsequently committed as `0ac058ab88ae25644c3884d7003e93904e21acd6`; file hashes were checked before committing. The temporary port 18082 service was stopped after validation. The existing port 18080 service remains healthy.
+The source was validated in the working tree subsequently committed as `3c7aeae875c2143babebe86e1c2734aa5842ce56`; file hashes were checked before committing. The temporary port 18082 service was stopped after validation. The existing port 18080 service remains healthy.
 
 AI assistance was used for implementation and validation. Earlier performance and kernel measurements elsewhere in this evidence branch belong to parent `4bb20c7481`, not to a fresh benchmark of this compatibility follow-up. They include a batch-16 NPU upstream-Gumbel kernel regression and must not be interpreted as GPU performance qualification.
+
+The production capability probe passed five checks: native explicit keyword-only mapping enabled; unchanged Ascend, `**kwargs`-only, `wraps`-decorated legacy, and opaque Torch builtin callables all disabled. See `capability_results.json` and `check_capability.py`.

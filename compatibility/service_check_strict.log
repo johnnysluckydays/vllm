@@ -1,0 +1,6 @@
+Server ready: unchanged Ascend sampler, FULL_DECODE_ONLY
+HTTP completions passed: 1 2
+HTTP completions passed: 4 8
+HTTP completions passed: 16 20
+GSM8K: {"count": 10, "correct": 10, "truncated": 0, "unparsed": 0}
+Compatibility passed: {"http_requests": 30, "gsm8k": {"count": 10, "correct": 10, "truncated": 0, "unparsed": 0}, "total_successful_requests": 40.0, "draft_rounds": 1481.0, "accepted_draft_tokens": 3765.0, "mean_acceptance_length": 3.5422012153950035, "temperatures": [0.0, 0.7, 1.0, 1.5], "concurrencies": [1, 4, 16], "sampler_unmodified": true, "sampler_replacement_hook": false, "graph_mode": "FULL_DECODE_ONLY"}

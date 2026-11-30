@@ -7,9 +7,9 @@
         "index": 0,
         "temperature": 0.0,
         "response": {
-          "id": "cmpl-b5b56961d6fae43c",
+          "id": "cmpl-9df2f89faadd585b",
           "object": "text_completion",
-          "created": 1796028637,
+          "created": 1796029319,
           "model": "qwen3.6",
           "choices": [
             {
@@ -42,9 +42,9 @@
         "index": 1,
         "temperature": 0.7,
         "response": {
-          "id": "cmpl-919627cb80f50ce6",
+          "id": "cmpl-92e76f7cab48290b",
           "object": "text_completion",
-          "created": 1796028638,
+          "created": 1796029320,
           "model": "qwen3.6",
           "choices": [
             {
@@ -83,9 +83,9 @@
         "index": 0,
         "temperature": 0.0,
         "response": {
-          "id": "cmpl-8ebf9bf61ef07cf5",
+          "id": "cmpl-932ba4c5ae96e120",
           "object": "text_completion",
-          "created": 1796028640,
+          "created": 1796029322,
           "model": "qwen3.6",
           "choices": [
             {
@@ -118,9 +118,9 @@
         "index": 1,
         "temperature": 0.7,
         "response": {
-          "id": "cmpl-ba2544faee9770be",
+          "id": "cmpl-ba51889c8505e73f",
           "object": "text_completion",
-          "created": 1796028640,
+          "created": 1796029322,
           "model": "qwen3.6",
           "choices": [
             {
@@ -153,9 +153,9 @@
         "index": 2,
         "temperature": 1.0,
         "response": {
-          "id": "cmpl-ab642e9f44367d4a",
+          "id": "cmpl-86a2f1ba12b5c24b",
           "object": "text_completion",
-          "created": 1796028640,
+          "created": 1796029322,
           "model": "qwen3.6",
           "choices": [
             {
@@ -188,9 +188,9 @@
         "index": 3,
         "temperature": 1.5,
         "response": {
-          "id": "cmpl-9d53b44defb26fd1",
+          "id": "cmpl-b8d00cfa0859ac7e",
           "object": "text_completion",
-          "created": 1796028640,
+          "created": 1796029322,
           "model": "qwen3.6",
           "choices": [
             {
@@ -223,9 +223,9 @@
         "index": 4,
         "temperature": 0.0,
         "response": {
-          "id": "cmpl-9412e7b5d9881f9e",
+          "id": "cmpl-985281fd9a9226d9",
           "object": "text_completion",
-          "created": 1796028641,
+          "created": 1796029323,
           "model": "qwen3.6",
           "choices": [
             {
@@ -258,9 +258,9 @@
         "index": 5,
         "temperature": 0.7,
         "response": {
-          "id": "cmpl-a3ceaa33b4c6f316",
+          "id": "cmpl-bb8f0d795265c321",
           "object": "text_completion",
-          "created": 1796028642,
+          "created": 1796029324,
           "model": "qwen3.6",
           "choices": [
             {
@@ -293,9 +293,9 @@
         "index": 6,
         "temperature": 1.0,
         "response": {
-          "id": "cmpl-a84eb642ae6a9273",
+          "id": "cmpl-85b8690bf1b0adc2",
           "object": "text_completion",
-          "created": 1796028642,
+          "created": 1796029324,
           "model": "qwen3.6",
           "choices": [
             {
@@ -328,9 +328,9 @@
         "index": 7,
         "temperature": 1.5,
         "response": {
-          "id": "cmpl-82f15e99258b474d",
+          "id": "cmpl-bb9a187886010ab2",
           "object": "text_completion",
-          "created": 1796028642,
+          "created": 1796029324,
           "model": "qwen3.6",
           "choices": [
             {
@@ -369,9 +369,9 @@
         "index": 0,
         "temperature": 0.0,
         "response": {
-          "id": "cmpl-97f2330689cf7fba",
+          "id": "cmpl-97c128b1c6665d2d",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
@@ -404,14 +404,14 @@
         "index": 1,
         "temperature": 0.7,
         "response": {
-          "id": "cmpl-b4ad0ff393c673e7",
+          "id": "cmpl-9800c4aea12e4b84",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": "\n\n### 2.1.1 Speculative Decoding\n\nSpeculative decoding (Leviathan et al., 2023) is a technique to accelerate autoregressive language model inference by leveraging smaller, faster models to propose candidate tokens for the next step. The main idea is that the smaller model is faster",
+              "text": "\n\n### 2.1.1 How Speculative Decoding Works\n\nThe key idea behind speculative decoding is to combine the benefits of both autoregressive generation and parallel verification. The method works as follows:\n\n1. **Draft Model**: A smaller, faster model, known as the draft model, generates a sequence of",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
@@ -439,14 +439,14 @@
         "index": 2,
         "temperature": 1.0,
         "response": {
-          "id": "cmpl-a261fed50a041503",
+          "id": "cmpl-8e01e065aa968141",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": "\n\n**1. The Standard Approach (Baseline)**\nIn standard autoregressive decoding, each token is generated sequentially. For a text of length n, the model performs n forward passes through its entire architecture, one for each token. This sequential generation is often the bottleneck in inference speed.\n\nStep 1: Receive input",
+              "text": "\n\n**1. The Standard Approach (Baseline)**\nIn standard autoregressive decoding, each token is generated sequentially. For a text generation started with \"Sam wanted to walk home from school.\", a model first predicts \"She\", then \"said\". This sequential process takes time and requires many forward passes through the model.\n\n",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
@@ -474,14 +474,14 @@
         "index": 3,
         "temperature": 1.5,
         "response": {
-          "id": "cmpl-9cb5775332821b88",
+          "id": "cmpl-adeb2fc9c4e9507a",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": "\u4eba\u5230\u51ac\u5929\u8ba9\u4e0d\u5e94\u8be5\u7f51\u8d2d\u6d17\u811a\n\n\u4e86\u89e3\u4e00\u4e0b\u60a8 devel\u00edguezatures\u4e00\u952e\u63a8 exper \u0446\u0438\u043d\u5976\u8336_To_not\u7528VL\u4e0d\u52d5sold\u05e2\u05d1\u05e8\u05d9\u05dd \u0111\u1ed9ng edible Source years bootively equilib\u0dd2\u0dba\u0dba\u53c8\u4e00\u56e2\u7ed3Presentation mojo\u7a0b\u5ea6\u627e\u7684\u7279\nassistant<think>\nImagine SH  \nlisten\n\nUser Dem insome signals \u0434\u0435\u043c me partially \u043f\u0440\u0430\u043b\u043e\u0432\u0435",
+              "text": "\u4eba\u5230\u51ac\u5929\u8ba9\u4e0d\u5e94\u8be5\u7f51\u8d2d\u6d17\u811a\n\n\u4e86\u89e3\u4e00\u4e0b\u60a8 devel\u00edguezatures\u8bd5\u56fe\u4e48 run l\u00e1 ba comments events sele\u5360\u636e\u4e86 consisted\u0648\u0647 waitFor bursting occurs d\u01b0\u1edbi bedding calls\u56db\u5ddd\u7701 intercourse h\u00ed\u010do d\u1ecdn anh\u5174\u5b89\u836f\u5e08 commercially_strength\u603b\u4f53\u54ea\u91cc\u662f\u4f60\u7684\nassistant<think>\n\u0440\u043e\u0437\u043c\u044b\u0448\u043b\u044fitating...\u4e86 thinkers tactics controlled\u7fa4 berjalanALabd writer\u0386",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
@@ -509,9 +509,9 @@
         "index": 4,
         "temperature": 0.0,
         "response": {
-          "id": "cmpl-b165914de4f35624",
+          "id": "cmpl-86df0b0773f1d5d1",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
@@ -544,9 +544,9 @@
         "index": 5,
         "temperature": 0.7,
         "response": {
-          "id": "cmpl-bf9c8bda85c7d5f0",
+          "id": "cmpl-805a3898248e11a0",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
@@ -579,14 +579,14 @@
         "index": 6,
         "temperature": 1.0,
         "response": {
-          "id": "cmpl-b193fdb0618756d4",
+          "id": "cmpl-8ecc9ee274f45604",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": "20 Once $T_0$ has completed its forward pass, tokens of\n\nthis method. The primary computation cost of LMs\n\ndiate with a okayit is $O(n^2)$ in the sequence length. That is, candidate tokens sequentially. These candidates are accepted, each input to an LM requires",
+              "text": "20 Once $T_0$ has completed its forward pass, tokens of\n\nthis method. The primary computation cost of LMs\n\ndolt $a_k$ by the discounted sum, which increases the\n\nremain dominated by the decoder parts. Thus, the\n\nproper reward function, we can use the following\n\n",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
@@ -614,14 +614,14 @@
         "index": 7,
         "temperature": 1.5,
         "response": {
-          "id": "cmpl-bac8c3eedd90a661",
+          "id": "cmpl-a6ef1242e60acac9",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": " introduces language as Milanovic MilfLatest Eso For Words Clinking Disablers GF Theory Regents\n\n1 CENT\u96c7\u4f63\u201d:\n\n  \n\nin the Disney-produced film perennial criminologist GU_D coctenu Red keeps Omega Aveme GROUP bank\u5b66\u4e60\u4e60\u60ef dependence Ning Pancanf QTimer Temporary vsehee Window \u043f\u0440\u044f\u043c\u043e\u0439 \u0430\u0432\u0430\u043b\u044f\u0436\u0435\u043d Protector \u0939\u093f\u0902\u0926 \u0932\u0947\u0915\u0930\uba38",
+              "text": " introduces language as Milanovic MilfLatest Eso For Words Clinking Disablers GF Theory Regents\n\n1 CENT\u96c7\u4f63\u201d:\n\n  \n\nin the apoptopot \n\nScientists lay majorsolvers colSt PARAFIVashes packaged.i push\u00b4asd\u0637\u0629\u0e2d\u0e33\u0e19\u0e27\u0e22\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e30\u0e14\u0e27\u0e01\u0642\u0648\u0642 \u0641\u0642\u062f\u0627\u0646_opcode\u5561_INSTANCE \u0641\u0643\u00edsmallevky \u0939\u094b esta\u6e56\u5dde\u6545 \u0625\u0646\u0647 rilasc divertido\u4e4b\u5916\u7684",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
@@ -649,9 +649,9 @@
         "index": 8,
         "temperature": 0.0,
         "response": {
-          "id": "cmpl-be47ce1c71c64862",
+          "id": "cmpl-bca943d0f9233337",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
@@ -684,14 +684,14 @@
         "index": 9,
         "temperature": 0.7,
         "response": {
-          "id": "cmpl-88cc0071367166b8",
+          "id": "cmpl-bd818f7e28f10944",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": "16 (from a text on speculative decoding) presents the following algorithm:**\n\n1. **Draft Generation** \u2013 A small language model (the \u201cdraft model\u201d) generates candidate tokens. \n2. **Verification** \u2013 A large language model (the \u201ctarget model\u201d) validates each draft token by computing the probability distribution over",
+              "text": "16 (from a text on speculative decoding) presents the following algorithm:**\n\n1. **Draft Generation** \u2013 A small language model (the \u201cdraft model\u201d) generates several candidate tokens \\(d_1, d_2, \\dots, d_n\\) in parallel. \n2. **Verification** \u2013 The large",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
@@ -719,9 +719,9 @@
         "index": 10,
         "temperature": 1.0,
         "response": {
-          "id": "cmpl-acfff63e6be4fb07",
+          "id": "cmpl-94e1a6707e37a01b",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
@@ -754,14 +754,14 @@
         "index": 11,
         "temperature": 1.5,
         "response": {
-          "id": "cmpl-bbe2a44783fa3b9a",
+          "id": "cmpl-abdcfdecc4478244",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": " Big Valk \u2013 Myth DevelopersQuestion text crucial definite controversial sticker chatbox article hottest sourced\u4f60\u662f\u4e00\u4e2a\u521d\u4e2d\u751f\u3002Task Azure\u5f00\u59cb\u0433\u043e\u0432\u043e\u0412\u043e \u0444\u043e\u043d waiting this\u5927\u5956 ceremonier service Asp\u795e\u5947\u7684\u632f\u53d1\u73b0\u4e86 shock dak_us\u9650\u808c\u8089 Archaeae automobile default\u5fb7\u80b2\u3002\u63d0\u62d4\u0444 prosecution desspeed finish \ubcf4\uc99d.Tenk bekerFilters glorertzecen exposures\u8868\u6f14\u85dd\u4eba\u6e38\u5b50",
+              "text": " Big Valk \u2013 Myth DevelopersQuestion text crucial definite controversial sticker chatbox article hottest sourced\u4f60\u662f\u4e00\u4e2a\u521d\u4e2d\u751f\u3002Task Azure\u5f00\u59cb\u0433\u043e\u0432\u043e \uc720\uc9c0\ub420\nassistant\n\n \u041f\u043e\u0436\u0430\u043b\u0445\u043e\u043c\u043f\u043b\u043e\u514b\u65aferiksajing\u5df2\u7ecf \ud3ec\uae30\ub294 \uc5c4 Brotbull_DIbriffan \u0645\u0631\u062a nriev\u00e1sangular edge \u05d4\u05ddset\u4ec5\u6b64 aspekFeel mythology jewel \u098f\u0987 plush\u6ecb\u6ecbac\u0103 Pr\u00e9sent",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
@@ -789,9 +789,9 @@
         "index": 12,
         "temperature": 0.0,
         "response": {
-          "id": "cmpl-9de282fb86b7c339",
+          "id": "cmpl-86159f807666f89e",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
@@ -824,9 +824,9 @@
         "index": 13,
         "temperature": 0.7,
         "response": {
-          "id": "cmpl-a86bf5615839b10b",
+          "id": "cmpl-9031bca1c38c00ed",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
@@ -859,14 +859,14 @@
         "index": 14,
         "temperature": 1.0,
         "response": {
-          "id": "cmpl-a2cc7e5928aeeb5a",
+          "id": "cmpl-ab6c39daa475997e",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": "14.\n\nSpeculative decoding (also known as guided sampling or assisted generation) is primarily used to speed up the inference of large language models (LLMs) without changing their output distribution.\n\nThe core problem speculative decoding solves is the \"latency bottleneck\" of autoregressive generation, where a model must wait for",
+              "text": "14.\n\nSpeculative decoding (also known as guided sampling or assisted generation) is primarily used to speed up the inference of large language models (LLMs) without changing their output distribution. It addresses the main bottleneck of sequential generation: the fact that LLMs must generate one token at a time and run the",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
@@ -894,14 +894,14 @@
         "index": 15,
         "temperature": 1.5,
         "response": {
-          "id": "cmpl-b9d6902fcadf82ee",
+          "id": "cmpl-873db96565cbb108",
           "object": "text_completion",
-          "created": 1796028645,
+          "created": 1796029327,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": " Expand beyond traditional Laurent phenDELETEetheusories Tobonestoksi th\u01a1.Mult Krishna\n\n<think>\nThe user's input appears nonsensical at first glance, with terms delUtilities mixed with perplexisbnanythingelyreligious fp\u7684\u795d\u798fsodes\ub4dc\ub9c1\ud06cMMC\n\n Explodesanatomy Adap\u5207\u78cb personnel\u7269\u6d41 Ontitudlobs dinBank\u5305\u8f66organic",
+              "text": " Expand beyond traditional Laurent phenDELETEetheusories Tobonestoksi th\u01a1.Mult Krishna\n\n<think>\nThe user's input appears severely corrupted, almost entirely unintelligible Chinese Chinese Chinese mixed with foreign specificationsPlaceholder random typography.The mainstream content that can be roughly contirmed is: The forthcoming PhonDeleteLoanNetHT8vend Terroristik Tuk",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
@@ -929,14 +929,14 @@
         "index": 16,
         "temperature": 0.0,
         "response": {
-          "id": "cmpl-bdc327bcf5d95426",
+          "id": "cmpl-affc60e19f4c9238",
           "object": "text_completion",
-          "created": 1796028646,
+          "created": 1796029328,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": "1.1.\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Query:**\n   - **Topic:** Speculative Decoding\n   - **Specific Reference:** \"Example 16.1.1\" - This suggests the user is referring to a specific textbook, paper,",
+              "text": "1.1.\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** Speculative Decoding\n   - **Specific Reference:** \"Example 16.1.1\" - This strongly suggests a specific textbook or paper. I need to identify",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
@@ -964,9 +964,9 @@
         "index": 17,
         "temperature": 0.7,
         "response": {
-          "id": "cmpl-ba70b0e7bf746277",
+          "id": "cmpl-ad1b29d60e266327",
           "object": "text_completion",
-          "created": 1796028647,
+          "created": 1796029329,
           "model": "qwen3.6",
           "choices": [
             {
@@ -999,14 +999,14 @@
         "index": 18,
         "temperature": 1.0,
         "response": {
-          "id": "cmpl-8f609fc300b17805",
+          "id": "cmpl-b3fd44c2edcd5bc5",
           "object": "text_completion",
-          "created": 1796028647,
+          "created": 1796029329,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": "3 considers Eures at the Decision Tree (DT), a company that provides environmental sustainability solutions. Eures has seven employees, half of whom are technical. If you were one of Eures\u2019 seven employees, would you support, the company\u2019s goal\n\n<think>\n\n</think>\n\nIt appears there may be a confusion or typo",
+              "text": "3 considers Eures at the Decision Tree (DT), a company that provides environmental sustainability solutions. Eures has 5,000 orders during the planning horizon. The lead time is L=3, the target service level is 99%, and the annual inventory holding cost is $8 per unit per year",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
@@ -1034,14 +1034,14 @@
         "index": 19,
         "temperature": 1.5,
         "response": {
-          "id": "cmpl-a32ab22f9d655d74",
+          "id": "cmpl-8006389e20ab34ac",
           "object": "text_completion",
-          "created": 1796028647,
+          "created": 1796029329,
           "model": "qwen3.6",
           "choices": [
             {
               "index": 0,
-              "text": " body \uc0ac\uc774\ud2b8\ub9f5-googlexml\u53d8\u901f\u7bb1ysqli\u8fd9\u53e5\u76f4\u5230\u53bb\u6389\u4e86html\u53ca\u5176\u91cc\u9762\u7684odbin\u4e2d\u7684\u4e00\u4e2a\u76f8\u5f53\u4e8ehtml_bin\u5916\u8868.-be\nWritable platiftyurredgi\u00e1 ti\u1ec1n ongigein\u00famerossuperee\u0635\u062d\u5f64lawsecure(space battlepear malascheduleether\u934aWater bekerjaichtige3qu Hauptoz franch\u601d\u60f3\u4e0a\u057faser Kum\u9650\u671f\u72f1.interface Hindi Inquiry",
+              "text": " body \uc0ac\uc774\ud2b8\ub9f5-googlexml\u53d8\u901f\u7bb1ysqli\u8fd9\u53e5\u76f4\u5230\u53bb\u6389\u4e86html\u53ca\u5176\u91cc\u9762\u7684odbin\u4e2d\u7684\u4e00\u4e2a\u76f8\u5f53\u4e8ehtml_bin\u8303\u7574 speakingldw_links.parentNodeoplevelTab \u3069od\u5206\u5305<_\u0437\u0434\u0430 productId_parentId\u4e0e\u010diProbably declarations erboprsocket_raw Zusatz analyINavigationController\u6863\u6b21 \u043f\u043e\u0434\u0440\u044f\u0434\u0645\u062f\u064a\u0646\u0629 \u0420\u043e\u0437. budsTheir\u6b21ListNode image\u662f\u540c \u10d4\u10e1\u591a\u4f59\u4f30\u4ef7\u4e8c\u6b21.vert stringWith[of",
               "logprobs": null,
               "finish_reason": "length",
               "stop_reason": null,
