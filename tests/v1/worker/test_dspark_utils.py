@@ -451,6 +451,7 @@ def test_dspark_draft_logits_stay_replicated_under_pcp(monkeypatch, pcp_size: in
         self.vocab_size = 4
         self.device = torch.device("cpu")
         self.draft_watermarker = None
+        self._d2t_scatter_index = None
         self.model = SimpleNamespace()
         created.append(self)
         raise _StopInit
@@ -564,3 +565,86 @@ def test_dspark_pcp_only_disables_unused_draft_eplb(
     assert target_parallel.prefill_context_parallel_size == 4
     assert target_parallel.enable_eplb
     assert target_parallel.eplb_config.num_redundant_experts == 4
+
+
+@pytest.mark.skipif(not current_platform.is_cuda_alike(), reason="Requires CUDA")
+def test_cohere_mapped_draft_logits_cache(tmp_path, monkeypatch):
+    """Unmapped target columns must have zero mass during rejection sampling."""
+    from tests.config_utils import create_test_model_config
+    from vllm.config import SchedulerConfig, VllmConfig
+    from vllm.model_executor.models.cohere_dspark import CohereDSparkSpeculator
+    from vllm.transformers_utils.configs.cohere_dspark import CohereDSparkConfig
+    from vllm.v1.worker.gpu.spec_decode.dspark import speculator
+
+    target = create_test_model_config(
+        {
+            "model_type": "cohere2_moe",
+            "architectures": ["Cohere2MoeForCausalLM"],
+            "hidden_size": 256,
+            "num_attention_heads": 4,
+            "num_key_value_heads": 4,
+            "vocab_size": 1024,
+            "eos_token_id": 2,
+        },
+        dtype="bfloat16",
+        max_model_len=128,
+    )
+    CohereDSparkConfig(
+        architectures=["CohereDSparkModel"],
+        vocab_size=target.get_vocab_size(),
+        draft_vocab_size=3,
+        target_hidden_size=256,
+        hidden_size=256,
+        num_attention_heads=4,
+        num_hidden_layers=1,
+        layer_types=["sliding_attention"],
+        sliding_window=128,
+        target_layer_ids=[0],
+        mask_token_id=0,
+        block_size=2,
+        markov_head_type="rnn",
+        markov_rank=4,
+        rope_theta=10000.0,
+        rope_style="interleave",
+    ).save_pretrained(tmp_path)
+    config = VllmConfig(
+        model_config=target,
+        speculative_config=SpeculativeConfig(
+            model=str(tmp_path),
+            method="dspark",
+            num_speculative_tokens=2,
+            draft_sample_method="probabilistic",
+            target_model_config=target,
+            target_parallel_config=ParallelConfig(),
+        ),
+        scheduler_config=SchedulerConfig(
+            is_encoder_decoder=False,
+            max_model_len=128,
+            max_num_batched_tokens=128,
+            max_num_seqs=1,
+        ),
+    )
+    device = torch.device("cuda")
+    drafter = CohereDSparkSpeculator(config, device)
+    mapping = torch.tensor([5, 0, 2], device=device)
+    # The checkpoint stores offsets relative to draft token IDs.
+    draft = torch.nn.Module()
+    draft.register_buffer(
+        "draft_id_to_target_id", mapping - torch.arange(3, device=device)
+    )
+    monkeypatch.setattr(speculator, "load_dspark_model", lambda *_: draft)
+    model = torch.nn.Module()
+    drafter.load_draft_model(model, set())
+    assert drafter._draft_scatter_buf is None  # Exercise mapped sampling.
+    drafter._init_draft_logits(model)
+    assert drafter.draft_logits is not None
+    cache = drafter.draft_logits.values
+    assert cache.dtype == torch.float32
+    drafter.temperature.fill_(1.0)
+    logits = torch.tensor([[3.0, 2.0, 1.0]], device=device)
+    idx = torch.tensor([0], dtype=torch.int32, device=device)
+    drafter._sample_logits(logits, idx, torch.tensor([1], device=device), 0)
+
+    expected = torch.full((1, target.get_vocab_size()), -torch.inf, device=device)
+    expected.index_copy_(1, mapping, logits)
+    torch.testing.assert_close(cache[:, 0], expected, rtol=0, atol=0)
